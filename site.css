@@ -122,3 +122,10 @@ html.leaving main,html.leaving footer{opacity:0;transform:translateY(-10px);tran
   .marquee div{animation:none}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
+
+/* Phones: drop live background blur on fixed bars, it is costly while scrolling */
+@media (pointer:coarse){
+  .nav-wrap.scrolled .nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(255 255 255 / .96)}
+  .backbtn{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(255 255 255 / .9)}
+  .backbtn.ondark{background:rgb(28 28 28 / .82);border-color:rgb(255 255 255 / .12)}
+}

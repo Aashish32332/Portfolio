@@ -1,6 +1,8 @@
 // Smooth (squircle) corners, like Figma's corner smoothing.
 // Any element with class .sq gets its border-radius redrawn with 100% smoothing.
 (() => {
+  // Touch phones: keep plain rounded corners. Redrawing masks while the browser bars resize makes scrolling stutter.
+  if (matchMedia('(pointer: coarse)').matches) return;
   const SMOOTH = 1; // 1 = 100%
   const rad = d => d * Math.PI / 180;
 

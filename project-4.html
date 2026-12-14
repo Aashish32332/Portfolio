@@ -35,7 +35,7 @@
 
 
 /* 1 hero */
-.hero{position:relative;height:160vh}
+.hero{position:relative;height:160vh;height:160svh}
 .hero .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-top:clamp(92px,12vh,116px);text-align:center;background:radial-gradient(60% 50% at 50% 100%,rgb(217 105 43 / .35),transparent 70%),#050505}
 .hero .eb{font-size:clamp(13px,1.1vw,15px);color:rgb(244 244 242 / .75);opacity:0;animation:fade 1s .2s forwards}
 .hero h1{margin:0;font-size:clamp(60px,9vw,150px);color:#f4f4f2;opacity:0;animation:rise 1.2s .35s cubic-bezier(.2,.8,.15,1) forwards}
@@ -230,7 +230,7 @@
 .split .meta p{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--mute)}
 
 /* 9 dynamic colour */
-.dyn{position:relative;height:280vh}
+.dyn{position:relative;height:280vh;height:280svh}
 .dyn .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,4.4vh,44px);padding:80px var(--gx) 40px;background:var(--c,#6a4230);transition:background-color 1s ease;color:#fff;text-align:center;--ink:#fff;--mute:rgb(255 255 255 / .7)}
 .dyn h2{margin:0;font-size:clamp(40px,4.6vw,76px)}
 .dyn .eb{margin-bottom:12px}
@@ -557,7 +557,7 @@ body,button,input{font-family:"Bricolage Grotesque",sans-serif}
     {k:'05 · Unlock', c:'Pay a little, or pay with time', d:'Episode one is free. Then coins, a one-time payment, or ads.', img:'s-unlock.webp', h:1271, side:'l', f:'bonus'}
   ];
   const show = $('#show'), scr = $('#scr'), calls = $('#calls'), dots = $('#dots');
-  show.style.height = (STEPS.length * 70 + 100) + 'vh';
+  show.style.height = (STEPS.length * 70 + 100) + (CSS.supports('height','1svh') ? 'svh' : 'vh');
   const imgs = [], callEls = [], dotEls = [];
   STEPS.forEach((s, i) => {
     const im = new Image(); im.src = 'img/' + s.img; im.width = 600; im.height = s.h; im.alt = s.c; scr.appendChild(im); imgs.push(im);
