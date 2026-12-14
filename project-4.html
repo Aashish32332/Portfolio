@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Josh Stories — Aashish</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="site.css" rel="stylesheet"/>
+<style>
+:root{--ink:#0d0d0d;--mute:#7d7d78;--line:#e9e9e6;--acc:#d9692b}
+.progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+.sf{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;letter-spacing:-.005em;line-height:.95;font-variation-settings:"opsz" 96}
+.eb{margin:0 0 14px;font:500 13px/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.cp{margin:16px auto 0;max-width:62ch;text-wrap:balance;font-size:14.5px;line-height:1.65;color:var(--mute)}
+.cap{font:600 12.5px/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.dark{background:#050505;color:#f4f4f2;--ink:#f4f4f2;--mute:#8d8d88;--line:#1f1f1f}
+.sec{position:relative;padding:clamp(64px,9vh,104px) var(--gx);text-align:center}
+.sec h2{margin:0 auto;max-width:16ch;font-size:clamp(44px,5.4vw,88px);color:var(--ink)}
+.sec h2.oneln{max-width:none;font-size:clamp(34px,4vw,64px)}
+@media (min-width:900px){.sec h2.oneln{white-space:nowrap}}
+.hero .cp{max-width:44ch}
+
+/* phone */
+.ph{--w:260px;position:relative;width:var(--w);aspect-ratio:600/1290;padding:calc(var(--w)*.024);border:calc(var(--w)*.012) solid transparent;border-radius:calc(var(--w)*.175);
+  background:linear-gradient(#050505,#050505) padding-box,linear-gradient(150deg,#e6e6e6 0%,#5c5c5c 18%,#2a2a2a 45%,#3d3d3d 62%,#8d8d8d 82%,#d9d9d9 100%) border-box;
+  box-shadow:0 60px 120px -50px rgb(0 0 0 / .6),0 0 0 .5px rgb(0 0 0 / .4)}
+.ph::before{content:"";position:absolute;left:calc(var(--w)*-.026);top:19%;width:calc(var(--w)*.012);height:5%;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#9a9a9a,#4a4a4a);box-shadow:0 calc(var(--w)*.17) 0 #6a6a6a,0 calc(var(--w)*.31) 0 #6a6a6a}
+.ph::after{content:"";position:absolute;top:calc(var(--w)*.062);left:50%;width:31%;height:calc(var(--w)*.09);margin-left:-15.5%;border-radius:999px;background:#000;z-index:5}
+.ph .scr{position:relative;width:100%;height:100%;border-radius:calc(var(--w)*.14);overflow:hidden;background:#000}
+.ph .scr::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(125deg,rgb(255 255 255 / .06),transparent 30%);pointer-events:none;z-index:4}
+.ph .scr img{position:absolute;left:0;top:0;width:100%;height:auto;display:block}
+
+
+/* 1 hero */
+.hero{position:relative;height:160vh}
+.hero .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-top:clamp(92px,12vh,116px);text-align:center;background:radial-gradient(60% 50% at 50% 100%,rgb(217 105 43 / .35),transparent 70%),#050505}
+.hero .eb{font-size:clamp(13px,1.1vw,15px);color:rgb(244 244 242 / .75);opacity:0;animation:fade 1s .2s forwards}
+.hero h1{margin:0;font-size:clamp(60px,9vw,150px);color:#f4f4f2;opacity:0;animation:rise 1.2s .35s cubic-bezier(.2,.8,.15,1) forwards}
+.hero h1 i{font-style:normal;color:var(--acc)}
+.hero .pre{margin:0 0 clamp(4px,1vh,10px);font-size:clamp(22px,2.6vw,42px);letter-spacing:-.03em;color:rgb(244 244 242 / .62);opacity:0;animation:rise 1.2s .25s cubic-bezier(.2,.8,.15,1) forwards}
+.hero .cp{margin-top:12px;opacity:0;animation:fade 1s .8s forwards}
+.hero .pin>p,.hero .pin>h1{transition:none}
+.hero .pin>.eb,.hero .pin>.pre,.hero .pin>h1,.hero .pin>.cp{translate:0 calc((1 - var(--fade,1)) * -40px)}
+.hero .pin>h1{filter:opacity(var(--fade,1))}.hero .pin>.eb,.hero .pin>.pre,.hero .pin>.cp{filter:opacity(var(--fade,1))}
+.hero .stage3d{position:relative;margin-top:clamp(48px,7vh,72px);display:flex;justify-content:center}
+.hero .ph .scr{background:linear-gradient(180deg,#d98152,#8e3a12)}
+.hero .ph .scr img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:none;will-change:transform}
+.hero .ph .scr img:not(.alt){opacity:clamp(0,calc(1 - var(--t,0) * 2.2),1);transform:scale(calc(1 - var(--t,0) * .03))}
+.hero .ph .scr img.alt{opacity:clamp(0,calc((var(--t,0) - .5) * 2.5),1)}
+.hero .ph .cov{position:absolute;z-index:3;background:url(img/s-cover.webp) center/cover;left:calc(14.8% + (4.5% - 14.8%) * var(--t,0));top:calc(23.4% + (14.05% - 23.4%) * var(--t,0));width:calc(69.6% + (90.8% - 69.6%) * var(--t,0));aspect-ratio:1;border-radius:calc(var(--w) * (.022 + var(--t,0) * .008));box-shadow:0 calc(var(--t,0) * 30px) calc(var(--t,0) * 50px) -18px rgb(40 10 0 / .55);opacity:var(--co,0);pointer-events:none}
+.hero .ph .tap{position:absolute;z-index:4;left:50%;top:87.4%;width:46%;height:5.2%;margin-left:-23%;border-radius:999px;background:rgb(255 255 255 / .55);opacity:var(--tp,0);transform:scale(calc(.92 + var(--tp,0) * .08));pointer-events:none}
+.hero .stage3d{opacity:0;animation:rise 1.2s .9s cubic-bezier(.2,.8,.15,1) forwards}
+.hero .ph{--w:clamp(250px,calc((100svh - 345px) / 1.5),430px);transform-origin:50% 0;transform:translateY(calc(var(--h,0) * -37%)) scale(calc(1 - var(--h,0) * .1));box-shadow:0 0 calc(140px + var(--h,0) * 120px) -20px rgb(217 105 43 / calc(.45 + var(--h,0) * .25)),0 60px 120px -40px rgb(0 0 0 / .7)}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+
+/* 2 brief + numbers */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px;margin:clamp(32px,5vh,56px) auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nums div{padding:clamp(26px,4vh,40px) 12px}
+.nums div+div{border-left:1px solid var(--line)}
+.nums b{display:block;font-size:clamp(44px,4.4vw,72px)}
+.nums .n{font-variant-numeric:tabular-nums}
+.nums small{display:block;margin-top:12px;font:500 12.5px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+
+/* 3 why: 3-up tiles with infographics */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);max-width:1180px;margin:clamp(32px,5vh,56px) auto 0;text-align:left}
+.tile .viz{position:relative;aspect-ratio:1/1.05;border-radius:18px;background:#111 radial-gradient(70% 60% at 50% 110%,rgb(217 105 43 / .18),transparent);overflow:hidden;display:grid;place-items:center}
+.tile .lab{display:flex;gap:12px;margin-top:18px}
+.tile .lab svg{flex:0 0 auto;width:22px;height:22px;color:var(--ink)}
+.tile .lab p{margin:0;font-size:13.5px;line-height:1.55;color:var(--mute)}
+.tile .lab .cap{display:inline;margin-right:6px}
+/* habit: 7 day dots */
+.week{display:grid;grid-template-columns:repeat(7,auto);gap:clamp(8px,.9vw,14px);align-items:end}
+.week span{display:grid;justify-items:center;gap:10px;font:500 12px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.1em;color:#8d8d88}
+.week i{display:block;width:clamp(18px,1.6vw,24px);height:clamp(18px,1.6vw,24px);border-radius:50%;border:1.5px solid #3a3a3a;transition:background .4s,border-color .4s,transform .4s}
+
+.tile.on .week i{background:var(--acc);border-color:var(--acc);transform:scale(1.05)}
+.viz .note{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:500 12px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8d8d88}
+.viz .note b{color:#f4f4f2;font-weight:600}
+/* micro: two bars */
+.bars{display:grid;gap:22px;width:74%}
+.bars div{display:grid;gap:8px}
+.bars span{display:flex;justify-content:space-between;font:500 12px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8d8d88}
+.bars span b{color:#f4f4f2;font-weight:600;letter-spacing:.06em}
+.bars i{display:block;height:12px;border-radius:999px;background:#262626;overflow:hidden}
+.bars i::before{content:"";display:block;height:100%;width:var(--v);border-radius:inherit;background:var(--c,#555);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s cubic-bezier(.2,.75,.15,1) .3s}
+.tile.on .bars i::before{transform:none}
+.bars .x span b{text-decoration:line-through;text-decoration-thickness:1.5px;color:#6d6d68}
+/* time: ring */
+.ring{position:relative;width:62%;aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:2.6}
+.ring .bgc{stroke:#222}
+.ring .s{stroke:#555;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.75,.15,1) .2s}
+.ring .s{stroke-linecap:round}
+.ring .t{stroke:var(--acc);stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.75,.15,1) .5s}
+.tile.on .ring .s{stroke-dashoffset:80}
+.tile.on .ring .t{stroke-dashoffset:22}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:clamp(26px,2.2vw,38px);color:#f4f4f2}
+.ring b small{display:block;margin-top:6px;font:500 11.5px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8d8d88}
+
+/* 4 why now / why Josh */
+.wn{max-width:1180px;margin:clamp(28px,4.5vh,48px) auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,26px);text-align:left}
+.wn .now{--pd:clamp(22px,2.4vw,34px);grid-column:1/4;position:relative;padding:var(--pd) var(--pd) calc(var(--pd) * .5 + 30px);border-radius:22px;background:#0b0b0b;color:#f4f4f2;overflow:hidden}
+.wn .hd{display:block;max-width:60%}
+.wn .hd span{font:500 12px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8d8d88}
+.wn .hd h3{margin:10px 0 0;font-size:clamp(28px,2.6vw,42px);color:#f4f4f2}
+.wn .key{display:flex;gap:18px;margin-top:14px;font:500 12px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8d8d88}
+.wn .key i{display:inline-block;width:18px;height:2px;margin-right:8px;vertical-align:middle;background:#6d6d68}
+.wn .key i.o{background:var(--acc)}
+.chart{position:relative;margin:18px calc(var(--pd,0px) * -1) 0;height:clamp(200px,28vh,260px)}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.chart .grid line{stroke:#1d1d1d;stroke-width:1}
+.chart .l1,.chart .l2{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s cubic-bezier(.4,0,.2,1) .2s}
+.chart .l1{stroke:#6d6d68}
+.chart .l2{stroke:var(--acc);transition-delay:.6s}
+.chart .gap{fill:url(#gapG);opacity:0;transition:opacity 1s 2s}
+.wn.on .chart .l1,.wn.on .chart .l2{stroke-dashoffset:0}
+.wn.on .chart .gap{opacity:1}
+.mk2{position:absolute;transform:translate(-50%,calc(-100% + 4.5px));display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transition:opacity .6s,transform .6s}
+.mk2 b{padding:7px 11px;border-radius:999px;background:#1b1b1b;box-shadow:inset 0 0 0 1px #2a2a2a;font:500 11.5px/1 "Bricolage Grotesque",sans-serif;color:#f4f4f2;white-space:nowrap}
+.mk2 i{width:1px;height:22px;background:#3a3a3a}
+.mk2 u{width:9px;height:9px;margin-top:-4px;border-radius:50%;background:#f4f4f2;box-shadow:0 0 0 4px #0b0b0b}
+.mk2.hot b{background:var(--acc);box-shadow:none;color:#fff}
+.mk2.hot u{background:var(--acc)}
+.wn.on .mk2{opacity:1}
+.wn.on .mk2.p1{transition-delay:1.2s}.wn.on .mk2.p2{transition-delay:1.6s}.wn.on .mk2.p3{transition-delay:2.2s}
+.chart .ax{position:absolute;left:var(--pd,0px);right:var(--pd,0px);bottom:-26px;display:flex;justify-content:space-between;font:500 11.5px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8d8d88}
+/* why Josh cards */
+.wj{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:clamp(260px,34vh,320px);padding:clamp(20px,2vw,26px);border-radius:22px;background:#f5f5f3;overflow:hidden}
+.wj .k{font:500 12px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.wj .vz{flex:1;display:grid;place-items:center}
+.wj h4{margin:0;font-size:clamp(24px,2vw,30px);color:var(--ink)}
+.wj p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--mute)}
+.crowd{width:auto;height:136px;-webkit-mask:linear-gradient(180deg,#000 58%,transparent 96%);mask:linear-gradient(180deg,#000 58%,transparent 96%)}.crowd img{height:100%!important;width:auto!important}
+.crowd img{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 16px rgb(0 0 0 / .14));opacity:0;transform:translateY(18px) scale(.9);transition:opacity .5s .2s,transform .8s cubic-bezier(.3,1.4,.5,1) .2s}
+.wn.on .crowd img{opacity:1;transform:none}
+.coins{position:relative;width:180px;height:120px;scale:1.14}
+.coins img{position:absolute;width:var(--s,54px);height:auto;left:var(--x);top:var(--y);opacity:0;transform:translateY(-70px) rotate(calc(var(--r) - 25deg));filter:drop-shadow(0 8px 10px rgb(150 60 0 / .25));transition:opacity .35s,transform .8s cubic-bezier(.3,1.45,.5,1)}
+.wn.on .coins img{opacity:1;transform:rotate(var(--r))}
+.scripts{width:auto;height:160px}
+.scripts img{display:block;height:100%;width:auto;filter:drop-shadow(0 12px 16px rgb(0 0 0 / .14));opacity:0;transform:translateY(18px) rotate(-6deg) scale(.9);transform-origin:50% 100%;transition:opacity .5s .2s,transform .9s cubic-bezier(.3,1.4,.5,1) .2s}
+.wn.on .scripts img{opacity:1;transform:none}
+@media (max-width:900px){.wn{grid-template-columns:minmax(0,1fr)}.wn .now{grid-column:auto}.mk2 b{font-size:10px}.chart .ax span:nth-child(2){display:none}}
+@media (max-width:600px){
+  .wn .key{flex-wrap:wrap;gap:8px 16px;font-size:10.5px;letter-spacing:.1em}
+  .wn .key span{white-space:nowrap}
+  .wn .hd h3{white-space:nowrap;font-size:min(6.8vw,28px)}
+  .wn .key{gap:6px 12px;font-size:9px;letter-spacing:.06em}
+  .mk2 b{padding:6px 9px;font-size:10px}
+  .mk2 i{height:16px}
+  .mk2.p2,.mk2.p3{align-items:flex-end;transform:translate(calc(-100% + 9px),calc(-100% + 4.5px))}
+  .mk2.p2 u,.mk2.p3 u{margin-right:0}
+  .mk2.p2 i,.mk2.p3 i{margin-right:4px}
+  .mk2.p1{flex-direction:column-reverse;transform:translate(-62%,-4.5px)}
+  .mk2.p1 u{margin-top:0;margin-bottom:-4px}
+}
+
+/* 5 research */
+.audit{display:inline-flex;align-items:center;gap:14px;margin:26px auto 0;padding:8px 18px 8px 8px;border-radius:999px;background:#f5f5f3}
+.audit .lg{display:flex}
+.audit .lg img{width:34px;height:34px;border-radius:10px;margin-left:-9px;box-shadow:0 0 0 3px #f5f5f3,0 6px 12px -6px rgb(0 0 0 / .35)}
+.audit .lg img:first-child{margin-left:0}
+.audit b{font:600 13px/1 "Bricolage Grotesque",sans-serif;color:var(--ink,#111)}
+.audit span{font:500 13px/1 "Bricolage Grotesque",sans-serif;color:var(--mute)}
+.gw{max-width:1120px;margin:clamp(36px,6vh,60px) auto 0;text-align:left}
+.gw .hd,.gw .row{display:grid;grid-template-columns:56px minmax(0,1fr) 48px minmax(0,1fr);align-items:center;column-gap:clamp(12px,2vw,28px)}
+.gw .hd{padding:0 0 14px;font:500 12.5px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.gw .hd span:nth-child(4){color:var(--acc)}
+.gw .row{padding:clamp(20px,3vh,28px) 0;border-top:1px solid #e9e9e6;transition:background .3s}
+.gw .row:last-child{border-bottom:0}
+.gw .no{font-size:26px;color:#cfcfca}
+.gw .was .cap,.gw .now .cap{display:block;margin-bottom:8px}
+.gw .was p{margin:0;font-size:clamp(17px,1.5vw,21px);line-height:1.35;color:#8b8b86}
+.gw .now p{margin:0;font-size:clamp(17px,1.5vw,21px);line-height:1.35;color:var(--ink,#111);font-weight:500}
+.gw .ar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#f3f3f1;color:#9a9a95;transition:background .35s,color .35s,transform .45s cubic-bezier(.3,1.4,.5,1)}
+.gw .row:hover .ar{background:var(--acc);color:#fff;transform:translateX(4px)}
+.gw .row:hover .no{color:var(--acc)}
+.gw .now .cap{color:var(--acc)}
+@media (max-width:760px){.gw .hd{display:none}.gw .row{grid-template-columns:40px minmax(0,1fr);row-gap:14px}.gw .ar{display:none}.gw .now{grid-column:2}}
+
+/* 6 users */
+.users .big{margin:0;font-size:clamp(110px,18vw,300px);color:var(--ink);line-height:.85}
+.users .big .dash{margin:0 .1em}
+.users .tag{margin-top:22px;font-size:clamp(17px,1.5vw,22px);color:var(--ink)}
+.asks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,32px);max-width:1080px;margin:clamp(32px,5vh,56px) auto 0;text-align:left}
+.asks div{padding-top:16px;border-top:1px solid var(--line)}
+.asks p{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:var(--mute)}
+
+/* 7 showcase: pinned phone with callouts */
+.show{position:relative}
+.show .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3vh,28px);padding:72px 0 48px}
+.show .ttl{text-align:center}
+.show .ttl .eb{margin-bottom:10px}
+.show .ttl h2{font-size:clamp(34px,3.4vw,54px)}
+.stg{position:relative}
+.show .ph{--w:min(250px,29vh)}
+.show .scr img{opacity:0;transition:opacity .6s}
+.show .scr img.on{opacity:1}
+.call{position:absolute;top:42%;width:min(290px,25vw);opacity:0;transition:opacity .5s,transform .7s cubic-bezier(.2,.75,.15,1);text-align:left}
+.call.l{right:calc(100% + clamp(48px,6vw,110px));transform:translateX(-20px)}
+.call.r{left:calc(100% + clamp(48px,6vw,110px));transform:translateX(20px)}
+.call.on{opacity:1;transform:none}
+.call p{margin:10px 0 0;font-size:clamp(15px,1.2vw,17px);line-height:1.55;color:var(--mute);text-transform:none}
+.call .k{display:block;margin-bottom:12px;font:500 12px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.14em;color:var(--acc)}
+.call .cap{display:block;font:600 clamp(18px,1.6vw,22px)/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:-.015em;text-transform:none}
+.call::before{content:"";position:absolute;top:6px;width:clamp(32px,4.5vw,90px);height:1px;background:#cfcfcb}
+.call.l::before{left:calc(100% + 10px)}.call.r::before{right:calc(100% + 10px)}
+.flt{position:absolute;width:125%;height:auto;border-radius:14px;box-shadow:0 30px 60px -24px rgb(0 0 0 / .4);opacity:0;transform:translateY(20px) scale(.94);transition:opacity .5s,transform .7s cubic-bezier(.2,.75,.15,1);pointer-events:none;z-index:4}
+.flt.on{opacity:1;transform:none}
+.flt.mini{right:42%;bottom:14%}
+.flt.bonus{left:42%;top:18%}
+.dots{position:absolute;bottom:clamp(20px,4vh,40px);left:50%;display:flex;gap:6px;transform:translateX(-50%)}
+.dots i{width:6px;height:6px;border-radius:999px;background:#cfcfca;transition:width .4s,background .4s}
+.dots i.on{width:22px;background:var(--ink)}
+
+/* 8 split */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:86vh;min-height:86svh;padding:0 var(--gx);overflow:hidden;gap:clamp(24px,5vw,80px)}
+.split .left{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
+.split .ph{--w:min(380px,calc((86svh - 80px) / 2.15))}
+.split h2{margin:0;font-size:clamp(48px,5.4vw,90px);text-align:left}
+.split .cp{margin-left:0}
+.split .meta{display:grid;gap:14px;margin-top:28px;max-width:360px}
+.split .meta div{padding-top:14px;border-top:1px solid var(--line)}
+.split .meta p{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--mute)}
+
+/* 9 dynamic colour */
+.dyn{position:relative;height:280vh}
+.dyn .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,4.4vh,44px);padding:80px var(--gx) 40px;background:var(--c,#6a4230);transition:background-color 1s ease;color:#fff;text-align:center;--ink:#fff;--mute:rgb(255 255 255 / .7)}
+.dyn h2{margin:0;font-size:clamp(40px,4.6vw,76px)}
+.dyn .eb{margin-bottom:12px}
+.mp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;width:min(520px,90vw);padding:16px;border-radius:22px;background:rgb(255 255 255 / .1);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .14);text-align:left}
+.mp .cv{position:relative;width:clamp(96px,10vw,130px);aspect-ratio:1;border-radius:12px;overflow:hidden}
+.mp .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.mp .cv img.on{opacity:1}
+.mp b{display:block;font:600 17px/1.2 "Bricolage Grotesque",sans-serif}
+.mp .hex{display:block;margin-top:6px;font:500 12.5px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.2em;color:rgb(255 255 255 / .65)}
+.meter{position:relative;margin-top:16px;height:6px;border-radius:999px;background:rgb(255 255 255 / .18)}
+.meter i{position:absolute;left:0;top:0;bottom:0;width:var(--m,40%);border-radius:inherit;background:#fff;transition:width .9s cubic-bezier(.2,.75,.15,1)}
+.meter u{position:absolute;top:-5px;bottom:-5px;left:calc(3.5 / 20 * 100%);width:1.5px;background:#fff;opacity:.7}
+.mrow{display:flex;justify-content:space-between;margin-top:9px;font:500 12px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgb(255 255 255 / .65)}
+.mrow b{display:inline;font:inherit;color:#fff}
+.steps4{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;font:500 12.5px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:rgb(255 255 255 / .7)}
+.steps4 span::before{content:attr(data-n) "  ";color:#fff}
+
+/* 10 impact */
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.2vw,16px);max-width:1180px;margin:clamp(36px,6vh,56px) auto 0;text-align:left}
+.bento>div{border-radius:24px;background:#f5f5f3;padding:clamp(24px,2.6vw,36px)}
+.bento .cap{display:block;font:500 12.5px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.bento .bhero{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:clamp(24px,4vw,64px);background:#111;color:#f5f5f3;padding:clamp(28px,3.4vw,48px)}
+.bento .bhero .cap{color:#8f8f8a}
+.bento .bhero .num{margin:clamp(16px,2.6vh,26px) 0 0;font-size:clamp(110px,12vw,190px);line-height:.8;letter-spacing:-.02em;color:#fff}
+.bento .num em{font-style:normal;color:var(--acc)}
+.bento .num .dash{margin:0 .1em}
+.bento .bhero p{margin:18px 0 0;max-width:26ch;font-size:clamp(16px,1.3vw,19px);line-height:1.4;color:#b9b9b4}
+.sess{display:grid;gap:18px;padding-bottom:6px}
+.sess div{display:grid;gap:10px}
+.sess span{font:500 12.5px/1.3 "Bricolage Grotesque",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8f8f8a}
+.sess .bk{display:flex;gap:6px}
+.sess .bk i{flex:0 0 calc((100% - 24px) / 5);height:30px;border-radius:9px;background:#3a3a37;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.75,.15,1)}
+.sess .st i{background:var(--acc)}
+.sess .st i.dsh{background:transparent;box-shadow:inset 0 0 0 1.5px var(--acc)}
+.bento.on .sess i{transform:none}
+.bento .sm{display:flex;flex-direction:column;min-height:clamp(220px,30vh,260px)}
+.bento .ic svg{width:22px;height:22px}
+.bento .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;line-height:1;background:#fff;color:var(--acc);box-shadow:0 8px 16px -10px rgb(0 0 0 / .25)}
+.bento .sm .cap{margin-top:auto;padding-top:28px}
+.bento .sm h3{margin:10px 0 0;font-size:clamp(26px,2.3vw,36px);line-height:1.02;letter-spacing:-.015em;color:var(--ink)}
+.bento .sm h3 b{color:var(--acc);font-weight:inherit}
+.bento .sm p{min-height:3em;margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--mute)}
+@media (max-width:860px){.bento{grid-template-columns:minmax(0,1fr)}.bento .bhero{grid-template-columns:minmax(0,1fr)}}
+
+/* 11 statement */
+.stmt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,120px);padding:clamp(64px,9vh,104px) var(--gx);align-items:start}
+.stmt svg{width:34px;height:34px;margin-bottom:24px;color:var(--ink)}
+.stmt h2{margin:0;font-size:clamp(56px,6.4vw,108px);text-align:left}
+.stmt ol{margin:0;padding:0;list-style:none;counter-reset:n}
+.stmt li{counter-increment:n;display:grid;grid-template-columns:40px minmax(0,1fr);padding:18px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.55;color:var(--mute)}
+.stmt li::before{content:"0" counter(n);font:500 12px/1.9 "Bricolage Grotesque",sans-serif;letter-spacing:.14em;color:var(--ink)}
+.stmt li b{color:var(--ink);font-weight:600}
+
+/* 12 fin */
+.fin{padding:clamp(72px,12vh,130px) var(--gx);text-align:center}
+.fin h2{margin:0;font-size:clamp(64px,8vw,130px)}
+.fin a{display:inline-flex;align-items:center;gap:8px;margin-top:26px;height:44px;padding:0 22px;border-radius:999px;background:#f4f4f2;color:#050505;text-decoration:none;font:500 14px/1 "Bricolage Grotesque",sans-serif}
+
+/* reveal for tiles etc */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity 1s cubic-bezier(.2,.75,.15,1),transform 1s cubic-bezier(.2,.75,.15,1)}
+.js .rv.on{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .flt.mini{right:-6%}.flt.bonus{left:-6%}
+  .show .flt{display:none}
+  .tiles,.two,.split,.stmt{grid-template-columns:minmax(0,1fr)}
+  .finds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .asks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .show .stg{position:static}
+  .call{position:absolute;left:var(--gx)!important;right:var(--gx)!important;top:auto;bottom:58px;width:auto;transform:translateY(10px)!important;background:#f5f5f3;background-image:none;padding:16px 18px;border-radius:22px;box-shadow:none}
+  .call .cap{font-size:18px}.call p{font-size:14.5px;margin-top:6px}.call .k{margin-bottom:8px}
+  .dots{bottom:22px}
+  .call.on{transform:none!important}.call::before{display:none}
+  .show .ph{box-shadow:0 0 0 .5px rgb(0 0 0 / .4)}
+  .call{z-index:5}
+  .show .ttl h2{font-size:30px}.show .ph{--w:min(210px,24svh)}.show .pin{justify-content:flex-start;padding-top:84px}
+  .split{min-height:0;padding-top:80px;padding-bottom:80px}.split .left{order:2}
+}
+@media (max-width:600px){.nums div{padding:22px 6px}.nums b{font-size:clamp(28px,8.4vw,36px)}.nums small{font-size:10.5px;letter-spacing:.1em;line-height:1.3}}
+@media (prefers-reduced-motion:reduce){.hero .eb,.hero .pre,.hero h1,.hero .cp,.hero .ph,.hero .stats,.hero .cue{animation:none;opacity:1}.js .rv{opacity:1;transform:none}}
+body,button,input{font-family:"Bricolage Grotesque",sans-serif}
+
+
+/* mobile card carousels */
+.trio3{display:contents}
+.cdots{display:none}
+@media (max-width:600px){
+  .tiles,.trio3{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(var(--gx) * -1);margin-right:calc(var(--gx) * -1);padding:4px var(--gx) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .tiles::-webkit-scrollbar,.trio3::-webkit-scrollbar{display:none}
+  .tiles>*,.trio3>*{flex:0 0 84%;scroll-snap-align:center;scroll-snap-stop:always;transform:scale(calc(1 - .05 * var(--k,0)))!important;opacity:calc(1 - .3 * var(--k,0))!important;transition:none!important;will-change:transform}
+  .bento>.trio3{grid-column:1/-1;background:none;border-radius:0;padding:4px var(--gx) 6px}
+  .bento>.cdots{grid-column:1/-1;background:none;padding:0;border-radius:0;margin-top:2px}
+  .bento .trio3>.sm{background:#f5f5f3;border-radius:22px;padding:22px 22px 24px;box-shadow:none;background-image:none;min-height:0}
+  .bento .trio3>.sm .ic{box-shadow:none}
+  .bento .trio3>.sm .cap{padding-top:22px}
+  .cdots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+  .cdots i{width:6px;height:6px;border-radius:999px;background:#cfcfca;transition:width .4s,background .4s}
+  .cdots i.on{width:22px;background:var(--ink)}
+  .dark .cdots i{background:#3a3a37}.dark .cdots i.on{background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="nav-wrap">
+<nav aria-label="Main" class="nav">
+<a aria-label="Aashish, home" class="mark" href="index.html"><svg aria-hidden="true" class="logo" viewbox="23 -718 1411 739" xmlns="http://www.w3.org/2000/svg"><path d="M624.375557616353 3.399628907442093Q599.1275444328785 3.399628907442093 580.8955124504864 -14.356369383633137Q562.6634804680943 -32.112367674708366 542.2954184561968 -74.06436669826508Q524.6233876943588 -109.07232128828764 510.98747607320547 -159.94020385667682Q497.3515644520521 -210.808086425066 487.99565161019564 -267.407939940691Q478.63973876833916 -324.007793456316 472.63973876833916 -375.03968749940395Q466.21577490121126 -433.8153159171343 460.4357761219144 -472.4470366202295Q454.6557773426175 -511.0787573233247 448.03177075088024 -533.0625930167735Q441.40776415914297 -555.0464287102222 431.8637441396713 -564.4903474114835Q422.3197241201997 -573.9342661127448 407.59173046797514 -573.9342661127448Q381.2717231437564 -573.9342661127448 350.6357504874468 -536.1984020993114Q319.9997778311372 -498.4625380858779 289.73982910066843 -429.26285791024566Q259.4798803701997 -360.0631777346134 233.9839528799057 -264.7837050780654Q208.48802538961172 -169.50423242151737 192.55212597548962 -54.85701757669449Q189.67212109267712 -31.408992186188698 179.36007568240166 -19.592965818941593Q169.0480302721262 -7.7769394516944885 148.895958006382 -7.7769394516944885Q118.49592626839876 -7.7769394516944885 101.88388940319419 -29.172932859510183Q85.27185253798962 -50.56892626732588 85.27185253798962 -101.32878954708576Q85.27185253798962 -156.66453026980162 95.30782275274396 -208.9242421835661Q105.3437929674983 -261.18395409733057 118.81174267455935 -311.39961913600564Q132.2796923816204 -361.6152841746807 142.85563696175814 -410.89485570788383Q153.43158154189587 -460.17442724108696 154.77552099525928 -508.9499116167426Q155.11150585860014 -530.1421767547727 164.5675737299025 -542.3263151831925Q174.02364160120487 -554.5104536116123 192.44772021472454 -554.5104536116123Q208.31970947235823 -554.5104536116123 223.61566625908017 -545.6904462873936Q238.91162304580212 -536.8704389631748 253.07171093672514 -517.3264726549387L206.64757128804922 -502.9344101548195Q248.75946777313948 -590.3103583976626 300.623593993485 -638.1584313958883Q352.48772021383047 -686.006504394114 411.7837880849838 -686.006504394114Q475.0318623036146 -686.006504394114 508.74393578991294 -653.6066325679421Q542.4560092762113 -621.2067607417703 559.6280437000096 -552.2189709469676Q576.8000781238079 -483.23118115216494 588.5440493151546 -372.7274980470538Q597.0000292956829 -295.06360498070717 610.3959812000394 -239.97973266616464Q623.7919331043959 -184.8958603516221 637.2918684072793 -147.18397729471326Q650.7918037101626 -109.47209423780441 660.0837685540318 -83.86419824138284Q669.3757333979011 -58.25630224496126 669.3757333979011 -38.85640722513199Q669.3757333979011 -19.080412596464157 657.7876701653004 -7.840391844511032Q646.1996069326997 3.399628907442093 624.375557616353 3.399628907442093ZM95.98399804532528 -179.9999365210533Q62.51185009628534 -179.9999365210533 46.743760008364916 -193.43198071047664Q30.97566992044449 -206.86402489989996 30.97566992044449 -228.19204784929752Q30.97566992044449 -243.96008056402206 39.96762743964791 -254.532082028687Q48.95958495885134 -265.10408349335194 69.62349267303944 -272.280041500926Q178.7996118143201 -310.35208935290575 318.74367577955127 -328.4000061005354Q458.68773974478245 -346.44792284816504 624.143780760467 -346.44792284816504Q669.5119184553623 -346.44792284816504 685.6519599594176 -334.4199682585895Q701.7920014634728 -322.392013669014 701.7920014634728 -299.1680009737611Q701.7920014634728 -273.1280156224966 677.335918944329 -254.6919294409454Q652.8798364251852 -236.25584325939417 610.5198046863079 -236.25584325939417Q512.8240078091621 -236.25584325939417 441.1200939901173 -230.57585058361292Q369.4161801710725 -224.89585790783167 316.96818163618445 -216.50786425545812Q264.5201831012964 -208.11987060308456 225.74414696916938 -199.6518903784454Q186.96811083704233 -191.1839101538062 156.18806689232588 -185.50391747802496Q125.40802294760942 -179.8239248022437 95.98399804532528 -179.9999365210533ZM847.5198266580701 13.0Q814.1597265601158 13.0 794.759698484093 -19.539981689304113Q775.3596704080701 -52.07996337860823 775.3596704080701 -114.800048828125Q775.3596704080701 -162.44000244140625 787.8596704080701 -223.1719697266817Q800.3596704080701 -283.90393701195717 826.3596704080701 -361.55997558683157Q826.1196801736951 -398.62385400384665 821.3717243634164 -428.61170483380556Q816.6237685531378 -458.5995556637645 808.0238161608577 -490.68740893527865Q799.4238637685776 -522.7752622067928 784.6558920890093 -564.0311835929751Q772.7119086906314 -599.1111469715834 781.8159262686968 -618.4951901845634Q790.9199438467622 -637.8792333975434 823.303937010467 -637.8792333975434Q861.7999633774161 -637.8792333975434 886.3479301743209 -604.2554172351956Q910.8958969712257 -570.6316010728478 923.2399194315076 -489.2801513671875L896.2478813454509 -486.17619482427835Q934.1038857400417 -561.4561020508409 982.0918854959309 -611.0480583496392Q1030.07988525182 -660.6400146484375 1086.4798791483045 -685.3200073242188Q1142.8798730447888 -710.0 1203.6798608377576 -710.0Q1248.319875486195 -710.0 1280.6398828104138 -696.8399963378906Q1312.9598901346326 -683.6799926757812 1333.5598962381482 -660.5799865722656Q1354.1599023416638 -637.47998046875 1363.879903562367 -606.4399719238281Q1373.59990478307 -575.3999633789062 1373.59990478307 -539.6399536132812Q1373.59990478307 -498.1519501954317 1356.2839052714407 -456.7759531252086Q1338.9679057598114 -415.3999560549855 1300.7039418928325 -375.9559726566076Q1262.4399780258536 -336.51198925822973 1200.656055662781 -300.50001953169703Q1138.8721332997084 -264.48804980516434 1049.4962851554155 -233.8480961918831Q1109.2487822249532 -193.3039394542575 1189.0130927711725 -157.70800952240825Q1268.7774033173919 -122.112079590559 1356.7854946255684 -97.24818164110184Q1397.569504879415 -86.88024169951677 1411.7855519987643 -74.25620825216174Q1426.0015991181135 -61.63217480480671 1426.0015991181135 -41.991984374821186Q1426.0015991181135 -17.248066894710064 1407.6495488248765 -2.624033447355032Q1389.2974985316396 12.0 1350.7613476514816 12.0Q1326.4733564406633 12.0 1283.3933015093207 -0.003950439393520355Q1240.3132465779781 -12.00790087878704 1188.2291191369295 -32.96783496066928Q1136.144991695881 -53.92776904255152 1083.300793454051 -81.60773120075464Q1030.4565952122211 -109.28769335895777 985.4403662085533 -140.77572363242507Q940.4241372048855 -172.26375390589237 912.4238930642605 -205.1678740233183Q899.423770993948 -222.1439345702529 898.0037270486355 -241.51998901367188Q896.583683103323 -260.89604345709085 906.9116791971028 -277.0680778808892Q917.2396752908826 -293.2401123046875 937.3596704080701 -299.4801025390625Q1028.1596582010388 -326.4400634765625 1089.7796533182263 -357.77204052731395Q1151.3996484354138 -389.1040175780654 1188.3996484354138 -420.7560019530356Q1225.3996484354138 -452.4079863280058 1241.619649656117 -481.82796923816204Q1257.83965087682 -511.2479521483183 1257.83965087682 -535.1199340820312Q1257.83965087682 -562.0078398436308 1242.9796960428357 -580.1397741697729Q1228.1197412088513 -598.2717084959149 1192.4798486307263 -598.2717084959149Q1160.8399560526013 -598.2717084959149 1126.8600061014295 -582.0317487791181Q1092.8800561502576 -565.7917890623212 1059.3600671365857 -534.4998510740697Q1025.8400781229138 -503.2079130858183 996.2000634744763 -457.3879667967558Q966.5600488260388 -411.5680205076933 943.6600244119763 -352.4360556639731Q920.7599999979138 -293.3040908202529 907.5199792459607 -221.7520820312202Q894.2799584940076 -150.2000732421875 894.2799584940076 -66.67999267578125Q894.2799584940076 -35.16799609363079 889.2439309060574 -17.66799609363079Q884.2079033181071 -0.1679960936307907 874.207872800529 6.416001953184605Q864.2078422829509 13.0 847.5198266580701 13.0Z" fill="#111"></path></svg></a>
+<div class="links">
+<a href="about.html">About</a>
+<a class="ext" href="resume.pdf" rel="noopener" target="_blank">Resume<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+<a class="ext cta" href="mailto:aashishreddy66@gmail.com">Mail me<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+</div>
+</nav>
+</header>
+<main id="top">
+<section class="hero dark" id="hero">
+<div class="pin">
+<p class="eb">Increasing time spent &amp; revenue</p>
+<h1 class="sf">Effortlessly<i>.</i></h1>
+<div class="stage3d" id="heroPh">
+<div class="ph c"><div class="scr"><img alt="Promo card introducing Audio Stories, playing Agare ka Joota" height="1271" src="img/s-promo.webp" width="600"/><img alt="" class="alt" height="1270" src="img/s-player.webp" width="600"/><span aria-hidden="true" class="cov"></span><span aria-hidden="true" class="tap"></span></div></div>
+</div>
+</div>
+</section>
+<section class="sec">
+<p class="eb rv">The brief</p>
+<h2 class="sf rv oneln">A short video app that tells stories.</h2>
+<p class="cp rv">Josh is India’s short video app for regional languages. We added episodic stories to grow retention, time spent and revenue.</p>
+<div class="nums rv">
+<div><b class="sf"><span class="n" data-count="110">110</span>m+</b><small>Monthly users</small></div>
+<div><b class="sf"><span class="n" data-count="50">50</span>m+</b><small>Daily users</small></div>
+<div><b class="sf"><span class="n" data-count="21">21</span> min</b><small>Time spent a day</small></div>
+</div>
+</section>
+<section class="sec dark">
+<p class="eb rv">The big picture</p>
+<h2 class="sf rv">Why go beyond shorts?</h2>
+<p class="cp rv">People wanted longer stories they could listen to while doing something else. Shorts were shallow and hard to monetise.</p>
+<div class="tiles">
+<div class="tile rv"><div class="viz"><div class="week"><span><i style="transition-delay:0.30s"></i>M</span><span><i style="transition-delay:0.48s"></i>T</span><span><i style="transition-delay:0.66s"></i>W</span><span><i style="transition-delay:0.84s"></i>T</span><span><i style="transition-delay:1.02s"></i>F</span><span><i style="transition-delay:1.20s"></i>S</span><span><i style="transition-delay:1.38s"></i>S</span></div><p class="note">One episode a day. <b>Every day.</b></p></div>
+<div class="lab"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"></path><path d="M20 4v5h-5"></path><path d="M20 12a8 8 0 0 1-14 5.3L4 15"></path><path d="M4 20v-5h5"></path></svg><p><span class="cap">Habit loops</span>The next episode brings people back daily.</p></div></div>
+<div class="tile rv"><div class="viz"><div class="bars">
+<div class="x"><span>Monthly plan <b>Skip</b></span><i style="--v:92%;--c:#3a3a3a"></i></div>
+<div><span>Per episode <b>₹5–10</b></span><i style="--v:22%;--c:#d9692b"></i></div>
+<div><span>Watch ads <b>Free</b></span><i style="--v:8%;--c:#f4f4f2"></i></div>
+</div></div>
+<div class="lab"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"></ellipse><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7"></path><path d="M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"></path></svg><p><span class="cap">Micro­transactions</span>Small unlocks that plug into ads, games and coins.</p></div></div>
+<div class="tile rv"><div class="viz"><div class="ring"><svg viewbox="0 0 36 36"><circle class="bgc" cx="18" cy="18" pathlength="100" r="15.9"></circle><circle class="s" cx="18" cy="18" pathlength="100" r="15.9"></circle><circle class="t" cx="18" cy="18" pathlength="100" r="15.9"></circle></svg><b class="sf">Longer<small>sessions</small></b></div></div>
+<div class="lab"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg><p><span class="cap">Time spent</span>Listening runs far longer than a scroll of shorts.</p></div></div>
+</div>
+</section>
+<section class="sec">
+<p class="eb rv">Timing</p>
+<h2 class="sf rv">Why now? Why Josh?</h2>
+<div class="wn rv">
+<div class="now">
+<div class="hd"><div><span>Why now</span><h3 class="sf">The window opened.</h3></div>
+<div class="key"><span><i></i>Short video growth</span><span><i class="o"></i>Demand for stories</span></div></div>
+<div class="chart">
+<svg aria-hidden="true" preserveaspectratio="none" viewbox="0 0 1000 260">
+<defs><lineargradient id="gapG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9692b" stop-opacity=".28"></stop><stop offset="1" stop-color="#d9692b" stop-opacity="0"></stop></lineargradient></defs>
+<g class="grid"><line x1="0" x2="1000" y1="65" y2="65"></line><line x1="0" x2="1000" y1="130" y2="130"></line><line x1="0" x2="1000" y1="195" y2="195"></line><line x1="0" x2="1000" y1="259" y2="259"></line></g>
+<path class="gap" d="M560 112 C680 112 820 112 1000 112 L1000 30 C860 44 720 80 560 112Z"></path>
+<path class="l1" d="M0 240 C160 214 300 150 430 124 S700 112 1000 112" pathlength="1"></path>
+<path class="l2" d="M0 250 C220 246 400 226 520 180 S800 60 1000 30" pathlength="1"></path>
+</svg>
+<div class="mk2 p1" data-on="l1" style="left:44%;top:46%"><b>Ads, games &amp; coins ready</b><i></i><u></u></div>
+<div class="mk2 p2" data-on="l2" style="left:72%;top:28%"><b>Pocket FM proves demand</b><i></i><u></u></div>
+<div class="mk2 p3 hot" data-on="l2" style="left:90%;top:12%"><b>Josh launches stories</b><i></i><u></u></div>
+<div class="ax"><span>Earlier</span><span>Shorts plateau</span><span>The moment</span></div>
+</div>
+</div>
+<div class="trio3">
+<div class="wj"><span class="k">Why Josh · 01</span><div class="vz"><div class="crowd"><img alt="A crowd of people emoji" src="img/crowd.webp"/></div></div><div><h4 class="sf">Millions already here.</h4><p>No app switch. Stories sit right in the feed.</p></div></div>
+<div class="wj"><span class="k">Why Josh · 02</span><div class="vz"><div class="coins"><img alt="" src="img/coin.svg" style="--x:50px;--y:18px;--r:-12deg;--s:58px;z-index:1;transition-delay:0.20s"/><img alt="" src="img/coin.svg" style="--x:96px;--y:26px;--r:10deg;--s:52px;z-index:2;transition-delay:0.34s"/><img alt="" src="img/coin.svg" style="--x:28px;--y:52px;--r:-4deg;--s:50px;z-index:3;transition-delay:0.48s"/><img alt="" src="img/coin.svg" style="--x:74px;--y:46px;--r:6deg;--s:60px;z-index:4;transition-delay:0.62s"/><img alt="" src="img/coin.svg" style="--x:120px;--y:58px;--r:-8deg;--s:46px;z-index:5;transition-delay:0.76s"/></div></div><div><h4 class="sf">Coins already exist.</h4><p>A coin economy makes unlocks affordable.</p></div></div>
+<div class="wj"><span class="k">Why Josh · 03</span><div class="vz"><div class="scripts"><img alt="A dancer in a bright Indian skirt, mid-twirl" src="img/dancer.webp"/></div></div><div><h4 class="sf">Regional first.</h4><p>Stories that feel personal, not translated.</p></div></div>
+</div>
+</div>
+</section>
+<section class="sec" style="padding-top:0">
+<p class="eb rv">Research</p>
+<h2 class="sf rv">What we learned from others.</h2>
+<div class="rv" style="text-align:center"><div class="audit"><span class="lg"><img alt="" src="img/app-ytmusic.png"/><img alt="" src="img/app-pocketfm.png"/><img alt="" src="img/app-kukufm.png"/><img alt="" src="img/app-audible.png"/><img alt="" src="img/app-podcasts.png"/><img alt="" src="img/app-spotify.png"/></span><b>6 apps audited</b><span>· audio &amp; story platforms</span></div></div>
+<div class="gw">
+<div class="hd rv"><span></span><span>What we saw</span><span></span><span>What we did</span></div>
+<div class="row rv"><span class="no sf">01</span><div class="was"><span class="cap">Discovery</span><p>Too many categories and banners. No clear place to start.</p></div><span class="ar"><svg fill="none" height="14" viewbox="0 0 14 14" width="14"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg></span><div class="now"><span class="cap">Josh</span><p>One story at a time, right inside the feed.</p></div></div>
+<div class="row rv"><span class="no sf">02</span><div class="was"><span class="cap">Pricing</span><p>Subscription-heavy. Cost makes people drop off.</p></div><span class="ar"><svg fill="none" height="14" viewbox="0 0 14 14" width="14"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg></span><div class="now"><span class="cap">Josh</span><p>₹5–10 an episode, paid with coins. No subscription.</p></div></div>
+<div class="row rv"><span class="no sf">03</span><div class="was"><span class="cap">Progress</span><p>Hard to see where you left off in a series.</p></div><span class="ar"><svg fill="none" height="14" viewbox="0 0 14 14" width="14"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg></span><div class="now"><span class="cap">Josh</span><p>A mini player and episode progress, always in view.</p></div></div>
+<div class="row rv"><span class="no sf">04</span><div class="was"><span class="cap">Preview</span><p>Asked to commit before hearing enough.</p></div><span class="ar"><svg fill="none" height="14" viewbox="0 0 14 14" width="14"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg></span><div class="now"><span class="cap">Josh</span><p>The first episode is free, every time.</p></div></div>
+<div class="row rv"><span class="no sf">05</span><div class="was"><span class="cap">Feel</span><p>Story products with static, neutral visuals.</p></div><span class="ar"><svg fill="none" height="14" viewbox="0 0 14 14" width="14"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg></span><div class="now"><span class="cap">Josh</span><p>Colours that shift with every story’s cover.</p></div></div>
+</div>
+</section>
+<section class="sec dark users">
+<p class="eb rv">What users asked for</p>
+<p class="big sf rv">₹5<span class="dash">–</span>10</p>
+<p class="tag rv">Per episode. Not per month.</p>
+<div class="asks">
+<div class="rv"><span class="cap">In my language</span><p>Regional stories, not translations.</p></div>
+<div class="rv"><span class="cap">Try first</span><p>A free first episode, always.</p></div>
+<div class="rv"><span class="cap">On the go</span><p>Audio to play while multitasking.</p></div>
+<div class="rv"><span class="cap">Short episodes</span><p>Bite-sized over full-length.</p></div>
+</div>
+</section>
+<section class="show" id="show">
+<div class="pin">
+<div class="ttl"><p class="eb">The experience</p><h2 class="sf">From a tap to a habit.</h2></div>
+<div class="stg">
+<div class="ph"><div class="scr" id="scr"></div></div>
+<img alt="Mini player bar" class="flt mini" height="160" id="fMini" src="img/s-mini.webp" width="900"/>
+<img alt="Get 25 bonus: watch ads and earn Jems" class="flt bonus" height="275" id="fBonus" src="img/s-bonus.webp" width="900"/>
+<div id="calls"></div>
+</div>
+<div class="dots" id="dots"></div>
+</div>
+</section>
+<section class="split dark" id="split">
+<div class="left"><div class="ph" id="splitPh"><div class="scr" id="splitScr"><img alt="Reward centre with games, banners and daily tasks" height="2126" src="img/s-reward.webp" width="600"/></div></div></div>
+<div>
+<p class="eb rv">Reward centre</p>
+<h2 class="sf rv">Earn it instead of buying it.</h2>
+<p class="cp rv">Jems from games, ads and daily streaks unlock premium stories. Free users get there with a little effort.</p>
+<div class="meta">
+<div class="rv"><span class="cap">Mini-games</span><p>Play and win jems.</p></div>
+<div class="rv"><span class="cap">Daily tasks</span><p>Watch ads, keep the streak, claim the bonus.</p></div>
+</div>
+</div>
+</section>
+<section class="dyn" id="dyn">
+<div class="pin" id="dynPin">
+<div><p class="eb">The hard part</p><h2 class="sf">Every story wears its own colour.</h2></div>
+<div class="mp">
+<div class="cv" id="covers"><img alt="Agare ka Joota cover" class="on" src="img/cover-joota.jpg"/><img alt="Karm Kaand cover" src="img/cover-karm.jpg"/><img alt="Romance story cover" src="img/cover-moon.jpg"/><img alt="Geeta Saar cover" src="img/cover-geeta.jpg"/></div>
+<div><b id="mpT">Agare ka Joota</b><span class="hex" id="mpC">#6A4230</span>
+<div class="meter" id="meter"><i></i><u title="AA minimum 4.5:1"></u></div>
+<div class="mrow"><span>Contrast with white</span><span><b id="mpR">8.6:1</b> · AA ✓</span></div></div>
+</div>
+<div class="steps4"><span data-n="01">Extract from cover</span><span data-n="02">Check contrast</span><span data-n="03">Fall back if it fails</span><span data-n="04">One logic, every surface</span></div>
+</div>
+</section>
+<section class="sec imp">
+<p class="eb rv">Impact</p>
+<h2 class="sf rv">Stories kept people around.</h2>
+<div class="bento rv">
+<div class="bhero">
+<div class="lft">
+<span class="cap">Time in app</span>
+<div class="num sf">3<span class="dash">–</span>5<em>×</em></div>
+<p>More time in the app for people who listened to stories.</p>
+</div>
+<div class="sess">
+<div><span>Shorts only</span><span class="bk"><i style="transition-delay:0.30s"></i></span></div>
+<div><span>Story listeners</span><span class="bk st"><i style="transition-delay:0.30s"></i><i style="transition-delay:0.42s"></i><i style="transition-delay:0.54s"></i><i style="transition-delay:0.66s"></i><i class="dsh" style="transition-delay:0.78s"></i></span></div>
+</div>
+</div>
+<div class="trio3">
+<div class="sm"><span aria-hidden="true" class="ic"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"></path><path d="M20 4v5h-5"></path><path d="M20 12a8 8 0 0 1-14 5.3L4 15"></path><path d="M4 20v-5h5"></path></svg></span><span class="cap">Retention</span><h3 class="sf">More return sessions</h3><p>Listeners kept coming back for the next episode.</p></div>
+<div class="sm"><span aria-hidden="true" class="ic"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="12" rx="2.5" width="18" x="3" y="6"></rect><path d="M10.5 9.5v5l4-2.5z"></path><path d="M8 21h8"></path></svg></span><span class="cap">Revenue</span><h3 class="sf">More ads served</h3><p>Longer sessions opened up more ad slots.</p></div>
+<div class="sm"><span aria-hidden="true" class="ic"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewbox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"></ellipse><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7"></path><path d="M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"></path></svg></span><span class="cap">Economy</span><h3 class="sf">More coins spent</h3><p>Unlocking episodes gave coins a reason to exist.</p></div>
+</div>
+</div>
+</section>
+<section class="stmt dark">
+<div><svg fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"></path></svg><h2 class="sf rv">What’s next.</h2><p class="cp rv" style="margin-left:0">Launching in a few languages kept quality high and results easy to measure. Now, scale what worked.</p></div>
+<ol>
+<li class="rv"><span><b>More languages</b>, rolled out on engagement data.</span></li>
+<li class="rv"><span><b>Personalisation</b> by genre and what’s trending.</span></li>
+<li class="rv"><span><b>Bundles</b> to unlock a whole series at once.</span></li>
+<li class="rv"><span><b>Creator stories</b>, through a UGC pipeline.</span></li>
+<li class="rv"><span><b>Accessibility</b>: screen readers and audio descriptions.</span></li>
+</ol>
+</section>
+<section class="fin dark">
+<h2 class="sf rv">Thanks for reading.</h2>
+<a class="rv" href="index.html#work">All work →</a>
+</section>
+</main>
+<footer class="foot" id="contact">
+<div class="foot-in">
+<div class="reveal">
+<h2 data-split="">Have something that needs simplifying? <em>Let's talk.</em></h2>
+<a class="mail" href="mailto:aashishreddy66@gmail.com">aashishreddy66@gmail.com<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+</div>
+<ul class="flinks reveal">
+<li><a href="resume.pdf" rel="noopener" target="_blank">Resume<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li>
+<li><a href="https://www.linkedin.com/in/aashish-reddy-a0197b152" rel="noopener" target="_blank">LinkedIn<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></li>
+
+
+</ul>
+</div>
+<div class="base">
+<span>© 2026 Aashish · Bengaluru, India</span>
+<a href="#top">Back to top ↑</a>
+</div>
+</footer>
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const prog = el => { const r = el.getBoundingClientRect(), span = el.offsetHeight - innerHeight; return span > 0 ? clamp(-r.top / span) : 0; };
+
+  // Reveal + infographics start when in view
+  const rv = document.querySelectorAll('.rv,.tile,#cmp');
+  if (!('IntersectionObserver' in window) || reduce) rv.forEach(e => e.classList.add('on'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold: .25, rootMargin: '0px 0px -8% 0px'});
+    document.querySelectorAll('.tiles .tile,.gw .row,.asks .rv,.two .rv,.stmt li').forEach((el, k, all) => el.style.transitionDelay = ((k % 5) * 90) + 'ms');
+    rv.forEach(e => io.observe(e));
+  }
+
+  // Showcase steps
+  const STEPS = [
+    {k:'01 · Discovery', c:'A nudge, not a new app', d:'An intro bar and a new audio tab, right in the feed.', img:'s-nudge.webp', h:1269, side:'l'},
+    {k:'02 · Promo', c:'Hear it first', d:'A player-like card plays a preview before you commit.', img:'s-promo.webp', h:1271, side:'r'},
+    {k:'03 · Audio home', c:'One tap to listen', d:'Auto-playing preview, language and genre chips, continue listening.', img:'s-home.webp', h:2770, side:'l'},
+    {k:'04 · Player', c:'Wears the cover’s colours', d:'Full-screen player, plus a mini player that follows you.', img:'s-player.webp', h:1270, side:'r', f:'mini'},
+    {k:'05 · Unlock', c:'Pay a little, or pay with time', d:'Episode one is free. Then coins, a one-time payment, or ads.', img:'s-unlock.webp', h:1271, side:'l', f:'bonus'}
+  ];
+  const show = $('#show'), scr = $('#scr'), calls = $('#calls'), dots = $('#dots');
+  show.style.height = (STEPS.length * 70 + 100) + 'vh';
+  const imgs = [], callEls = [], dotEls = [];
+  STEPS.forEach((s, i) => {
+    const im = new Image(); im.src = 'img/' + s.img; im.width = 600; im.height = s.h; im.alt = s.c; scr.appendChild(im); imgs.push(im);
+    const c = document.createElement('div'); c.className = 'call ' + s.side;
+    c.innerHTML = '<span class="k"></span><span class="cap"></span><p></p>';
+    c.querySelector('.k').textContent = s.k; c.querySelector('.cap').textContent = s.c; c.querySelector('p').textContent = s.d;
+    calls.appendChild(c); callEls.push(c);
+    const d = document.createElement('i'); dots.appendChild(d); dotEls.push(d);
+  });
+  const fMini = $('#fMini'), fBonus = $('#fBonus');
+  let cur = -1;
+
+  // Dynamic colour
+  const DYN = [['Agare ka Joota','#6A4230',8.6],['Karm Kaand','#773C29',8.5],['Top pick','#191D30',16.7],['Geeta Saar','#8C371F',7.8]];
+  const dyn = $('#dyn'), dynPin = $('#dynPin'), covers = [...document.querySelectorAll('#covers img')], meter = $('#meter');
+  let dcur = -1;
+
+  const hero = $('#hero'), heroPh = $('#heroPh'), split = $('#split'), splitPh = $('#splitPh'), splitScr = $('#splitScr');
+
+  const tick = () => {
+    // hero phone stands up as you scroll
+    const hp = reduce ? 0 : clamp(prog(hero) * 1.4); heroPh.style.setProperty('--h', hp.toFixed(3)); { const raw = clamp((hp - .28) / .5), e = raw < .5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+      heroPh.style.setProperty('--t', e.toFixed(4));
+      heroPh.style.setProperty('--co', (raw <= 0 ? 0 : Math.min(clamp(raw / .08), clamp((1 - raw) / .2))).toFixed(3));
+      const tp = clamp((hp - .16) / .12); heroPh.style.setProperty('--tp', (tp > 0 && raw < .15 ? Math.sin(tp * Math.PI) : 0).toFixed(3)); } hero.style.setProperty('--fade', clamp(1 - hp * 1.6).toFixed(3));
+    // showcase
+    const p = prog(show), n = STEPS.length, f = clamp(p * n, 0, n - 0.0001), i = Math.floor(f), local = f - i;
+    if (i !== cur) {
+      cur = i;
+      imgs.forEach((im, j) => im.classList.toggle('on', j === i));
+      callEls.forEach((c, j) => c.classList.toggle('on', j === i));
+      dotEls.forEach((d, j) => d.classList.toggle('on', j === i));
+      fMini.classList.toggle('on', STEPS[i].f === 'mini'); fBonus.classList.toggle('on', STEPS[i].f === 'bonus');
+    }
+    const im = imgs[i];
+    if (im && im.offsetHeight > scr.offsetHeight) im.style.transform = 'translateY(' + (-(im.offsetHeight - scr.offsetHeight) * clamp((local - .15) / .7)) + 'px)';
+    // split: reward screen scrolls inside the phone
+    const r = split.getBoundingClientRect(), sp = clamp((innerHeight - r.top) / (innerHeight + r.height));
+    const rimg = splitScr.firstElementChild;
+    if (rimg.offsetHeight) rimg.style.transform = 'translateY(' + (-(rimg.offsetHeight - splitScr.offsetHeight) * clamp((sp - .25) / .55)) + 'px)';
+    // dynamic colour
+    const pd = prog(dyn), di = Math.min(DYN.length - 1, Math.floor(pd * DYN.length));
+    if (di !== dcur) {
+      dcur = di;
+      dynPin.style.setProperty('--c', DYN[di][1]);
+      covers.forEach((c, j) => c.classList.toggle('on', j === di));
+      $('#mpT').textContent = DYN[di][0]; $('#mpC').textContent = DYN[di][1]; $('#mpR').textContent = DYN[di][2] + ':1';
+      meter.style.setProperty('--m', Math.min(100, (DYN[di][2] - 1) / 20 * 100) + '%');
+    }
+    const h = document.documentElement.scrollHeight - innerHeight; $('#progress').style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
+  };
+  let raf = 0;
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; tick(); }); }, {passive: true});
+  addEventListener('resize', tick); addEventListener('load', tick); tick();
+
+  // Count-ups
+  if ('IntersectionObserver' in window && !reduce) {
+    const cio = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; cio.unobserve(e.target);
+      const el = e.target, to = +el.dataset.count, t0 = performance.now();
+      const st = t => { const k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(st); };
+      requestAnimationFrame(st);
+    }), {threshold: .6});
+    document.querySelectorAll('[data-count]').forEach(c => cio.observe(c));
+  }
+}
+</script>
+<script src="squircle.js"></script>
+<script src="site.js"></script>
+<script>
+(()=>{const sv=document.querySelector('.wn .chart svg');if(!sv)return;
+const l1=sv.querySelector('.l1'),l2=sv.querySelector('.l2'),gap=sv.querySelector('.gap');
+const yAt=(p,x)=>{let lo=0,hi=p.getTotalLength();for(let k=0;k<30;k++){const m=(lo+hi)/2;p.getPointAtLength(m).x<x?lo=m:hi=m}return p.getPointAtLength(lo).y};
+const N=160,top=[],bot=[];let started=false;
+for(let i=0;i<=N;i++){const x=1000*i/N,a=yAt(l1,x),b=yAt(l2,x);if(b<a){if(!started&&i){const px=1000*(i-1)/N;top.push([px,yAt(l1,px)]);bot.push([px,yAt(l1,px)])}started=true;top.push([x,b]);bot.push([x,a])}}
+if(top.length)gap.setAttribute('d','M'+top.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+' L'+bot.reverse().map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+'Z');
+document.querySelectorAll('.wn .mk2[data-on]').forEach(m=>{const p=sv.querySelector('.'+m.dataset.on),x=parseFloat(m.style.left)*10;m.style.top=(yAt(p,x)/260*100).toFixed(2)+'%'});
+})();
+</script>
+<script>
+(()=>{const mq=matchMedia('(max-width:600px)');
+document.querySelectorAll('.tiles,.trio3').forEach(row=>{
+  const cards=[...row.children];if(cards.length<2)return;
+  const dots=document.createElement('div');dots.className='cdots';dots.innerHTML=cards.map(()=>'<i></i>').join('');row.after(dots);
+  const ds=[...dots.children];
+  const set=k=>{cards.forEach((c,j)=>c.classList.toggle('cur',j===k));ds.forEach((d,j)=>d.classList.toggle('on',j===k))};
+  const upd=()=>{const rr=row.getBoundingClientRect(),mid=rr.left+rr.width/2;let best=0,bd=1e9;cards.forEach((c,j)=>{const cr=c.getBoundingClientRect(),d=Math.abs(cr.left+cr.width/2-mid);c.style.setProperty('--k',Math.min(1,d/(c.offsetWidth||1)).toFixed(3));if(d<bd){bd=d;best=j}});set(best)};
+  set(0);upd();addEventListener('resize',upd);
+  let raf=0;row.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)},{passive:true});
+  ds.forEach((d,j)=>d.addEventListener('click',()=>cards[j].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})));
+  // one-time peek so people know it swipes
+  let peeked=false;new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&mq.matches&&!peeked&&!matchMedia('(prefers-reduced-motion: reduce)').matches){peeked=true;o.disconnect();
+    setTimeout(()=>{row.scrollBy({left:70,behavior:'smooth'});setTimeout(()=>row.scrollTo({left:0,behavior:'smooth'}),650)},500)}}),{threshold:.6}).observe(row);
+});})();
+</script>
+</body>
+</html>

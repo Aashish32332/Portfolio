@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Aashish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/*
+VOICE: personal, plain-spoken, unhurried
+IDEA: a personal story told in frames; a journal page that ends in a bento wall of frames
+PICTURE: a pile of film prints you can throw around, then sort into a contact sheet
+COLOUR and TYPE: white page, light grey cards, a soft tint per point when current; Inter Tight + Inter + JetBrains Mono
+LAYOUT: centred header, a pinned reel scrubbed by scroll with an editor-style timeline, bento photo grid below
+*/
+.wrap{padding:0 var(--gx)}
+/* Header */
+.intro{padding-top:clamp(140px,18vh,190px);text-align:center}
+.eyebrow{margin:0 0 18px;font:400 12.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#8a8a85}
+.intro h1{margin:0;font:600 clamp(36px,4.8vw,76px)/1.04 "Inter Tight","Helvetica Neue",sans-serif;letter-spacing:-.045em;text-wrap:balance}
+.d-br{display:none}@media (min-width:700px){.d-br{display:inline}}
+.intro .sub{margin:18px auto 0;max-width:64ch;font-size:clamp(16.5px,1.25vw,19px);line-height:1.55;color:#6f6f6b;text-wrap:balance}
+
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:8px;margin:clamp(22px,3vh,34px) auto 0;font:400 11.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9b9b98}
+.scroll-cue i{width:1px;height:30px;background:#c9c9c4;transform-origin:top;animation:cueline 2.2s ease-in-out .6s infinite}
+@keyframes cueline{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.scroll-cue i{animation:none}}
+
+/* Reel: vertical scroll scrubs a horizontal timeline.
+   Each point has a soft tint (--t) and a deep ink (--i), used only when it is the current point. */
+.reel{position:relative;margin-top:0}
+.reel-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;padding-top:clamp(88px,13vh,120px)}
+.track{display:flex;gap:clamp(20px,2.4vw,40px);padding:0 var(--gx);will-change:transform}
+.clip{flex:0 0 clamp(290px,34vw,500px);--t:#f3f3f1;--i:#111}
+
+/* Frame */
+.clip .fr{position:relative;aspect-ratio:16/10;max-height:40vh;width:100%;border-radius:clamp(16px,1.4vw,22px);
+  background:#f4f4f2 radial-gradient(circle,rgb(0 0 0 / .06) 1px,transparent 1.3px) 0 0/14px 14px;color:#b4b4af;
+  display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,1.8vw,28px);overflow:hidden;
+  transform:scale(.96);transform-origin:50% 100%;
+  transition:transform .7s cubic-bezier(.2,.75,.15,1),background-color .6s,color .6s,box-shadow .7s}
+.clip .fr::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .04);pointer-events:none}
+.clip.on .fr{transform:none;background-color:var(--t);background-image:radial-gradient(circle,color-mix(in srgb,var(--i) 13%,transparent) 1px,transparent 1.3px),linear-gradient(155deg,var(--t) 30%,color-mix(in srgb,var(--i) 12%,var(--t)));background-size:14px 14px,100% 100%;color:var(--i);
+  box-shadow:0 30px 60px -34px color-mix(in srgb,var(--i) 45%,transparent)}
+.clip .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.clip .no{font:600 clamp(36px,3.9vw,64px)/.92 "Inter Tight",sans-serif;letter-spacing:-.045em}
+.clip .no i{font-style:normal}
+.clip .no .dash{margin:0 .05em;letter-spacing:0}
+.clip .no .arr{margin-left:.14em;font-weight:500;font-size:.8em;letter-spacing:0}
+.clip .ix{padding-top:6px;font:400 11.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;opacity:.6;font-variant-numeric:tabular-nums}
+.clip .q{margin:0;max-width:20ch;font:600 clamp(19px,1.75vw,28px)/1.14 "Inter Tight",sans-serif;letter-spacing:-.03em;text-wrap:balance}
+
+
+/* Caption */
+.clip .cap{padding:clamp(18px,2.4vh,26px) 2px 0;opacity:.4;transition:opacity .6s}
+.clip.on .cap{opacity:1}
+.clip h2{margin:0 0 8px;font:600 clamp(21px,1.7vw,27px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:#111}
+.clip .cap p{margin:0;max-width:40ch;font-size:clamp(15px,1.1vw,17px);line-height:1.55;color:#55554f;text-wrap:pretty}
+
+/* Editor-style timeline */
+.tc{position:relative;align-self:center;margin:clamp(24px,4vh,44px) 0 -11px;padding:7px 11px;border-radius:8px;background:var(--cur,#111);color:#fff;font:400 11.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.05em;font-variant-numeric:tabular-nums;z-index:1;transition:background .5s}
+.tl{position:relative;height:70px;margin:0 var(--gx);border-top:1px solid #ececea;border-bottom:1px solid #ececea;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.tl-strip{position:absolute;top:0;left:0;height:100%;will-change:transform}
+.ticks{position:absolute;inset:0 0 auto;height:10px;background:repeating-linear-gradient(90deg,#d6d6d2 0 1px,transparent 1px 13px)}
+.ticks::after{content:"";position:absolute;inset:0;height:16px;background:repeating-linear-gradient(90deg,#a9a9a4 0 1px,transparent 1px 65px)}
+.tl-clips{position:absolute;left:0;right:0;top:24px;height:30px;display:flex;gap:4px}
+.tl-clips button{--t:#f3f3f1;--i:#111;flex:0 0 auto;height:100%;padding:0 10px;border:1px solid #e6e6e3;border-radius:8px;background:#f7f7f5;font:400 11.5px/1 "JetBrains Mono",ui-monospace,monospace;color:#8a8a85;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:background .4s,color .4s,border-color .4s}
+.tl-clips button:hover{border-color:#cfcfcb;color:#111}
+.tl-clips button.on{background:var(--t);border-color:color-mix(in srgb,var(--i) 28%,transparent);color:var(--i)}
+.head{position:absolute;top:0;bottom:0;left:50%;width:0;pointer-events:none}
+.head::before{content:"";position:absolute;top:0;bottom:0;left:-.75px;width:1.5px;background:var(--cur,#111);transition:background .5s}
+.hint{margin:16px 0 0;text-align:center;font:400 12px/1 "JetBrains Mono",ui-monospace,monospace;color:#a3a39e;transition:opacity .4s}
+@media (max-width:700px){.reel-pin{justify-content:center;padding-top:56px}.clip .fr{aspect-ratio:4/5;max-height:44svh}.clip{flex-basis:80vw}.clip .q{font-size:18px}.clip .cap p{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}}
+@media (max-height:760px){.clip .fr{max-height:34vh}.clip .cap p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}}
+@media (prefers-reduced-motion:reduce){.clip .fr,.clip .cap,.tl-clips button,.tc{transition:none}}
+.after{height:clamp(80px,10vw,140px)}
+.next-up{position:absolute;left:50%;bottom:clamp(18px,3vh,32px);z-index:2;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #e6e6e3;border-radius:999px;background:rgb(255 255 255 / .92);font:400 11.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#55554f;opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:opacity .4s,transform .4s cubic-bezier(.2,.75,.15,1),color .2s,border-color .2s}
+.next-up.vis{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.next-up:hover{color:#111;border-color:#cfcfcb}
+.next-up svg{width:14px;height:14px;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.next-up:hover svg{transform:translateY(2px)}
+@media (prefers-reduced-motion:reduce){.next-up{transition:none}}
+
+/* Photography: bento */
+.photo-head{margin-bottom:clamp(32px,4vw,56px);text-align:center}
+.photo-head h2{margin:0;font:600 clamp(36px,4.8vw,76px)/1.04 "Inter Tight",sans-serif;letter-spacing:-.045em}
+.photo-head .sub{margin:18px auto 0;max-width:44ch;font-size:clamp(16.5px,1.25vw,19px);line-height:1.55;color:#6f6f6b;text-wrap:balance}
+.photos{padding-bottom:clamp(80px,10vw,140px)}
+.bento{display:grid;gap:clamp(10px,1.2vw,18px);padding:0 var(--gx)}
+.brow{display:flex;gap:clamp(10px,1.2vw,18px)}
+.tile{flex:var(--ar) 1 0;aspect-ratio:var(--ar);position:relative;padding:0;border:0;border-radius:clamp(8px,.8vw,12px);overflow:hidden;background:#f1f1ef;cursor:pointer}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (max-width:600px){.bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:row dense;gap:10px}.brow{display:contents}.tile.L{grid-column:span 2}}
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:clamp(16px,4vw,56px);background:rgb(16 18 17 / .92)}
+.lb.open{display:flex}
+.lb figure{margin:0;max-width:min(1100px,100%);text-align:center}
+.lb img{display:block;max-width:100%;max-height:78vh;margin:0 auto;border-radius:4px}
+.lb figcaption{margin-top:14px;color:#ddd;font:500 15px/1.2 Inter,sans-serif}
+.lb button{position:absolute;width:48px;height:48px;border-radius:999px;border:1px solid rgb(255 255 255 / .2);background:rgb(255 255 255 / .08);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb button:hover{background:rgb(255 255 255 / .18)}
+.lb button svg{width:20px;height:20px}
+.lb .x{top:16px;right:16px}.lb .pv{left:16px;top:50%;margin-top:-24px}.lb .nx{right:16px;top:50%;margin-top:-24px}
+@media (max-width:600px){.lb .pv,.lb .nx{top:auto;bottom:16px;margin:0}}
+</style>
+</head>
+<body>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" class="mark" aria-label="Aashish, home"><svg class="logo" aria-hidden="true" viewBox="23 -718 1411 739" xmlns="http://www.w3.org/2000/svg"><path fill="#111" d="M624.375557616353 3.399628907442093Q599.1275444328785 3.399628907442093 580.8955124504864 -14.356369383633137Q562.6634804680943 -32.112367674708366 542.2954184561968 -74.06436669826508Q524.6233876943588 -109.07232128828764 510.98747607320547 -159.94020385667682Q497.3515644520521 -210.808086425066 487.99565161019564 -267.407939940691Q478.63973876833916 -324.007793456316 472.63973876833916 -375.03968749940395Q466.21577490121126 -433.8153159171343 460.4357761219144 -472.4470366202295Q454.6557773426175 -511.0787573233247 448.03177075088024 -533.0625930167735Q441.40776415914297 -555.0464287102222 431.8637441396713 -564.4903474114835Q422.3197241201997 -573.9342661127448 407.59173046797514 -573.9342661127448Q381.2717231437564 -573.9342661127448 350.6357504874468 -536.1984020993114Q319.9997778311372 -498.4625380858779 289.73982910066843 -429.26285791024566Q259.4798803701997 -360.0631777346134 233.9839528799057 -264.7837050780654Q208.48802538961172 -169.50423242151737 192.55212597548962 -54.85701757669449Q189.67212109267712 -31.408992186188698 179.36007568240166 -19.592965818941593Q169.0480302721262 -7.7769394516944885 148.895958006382 -7.7769394516944885Q118.49592626839876 -7.7769394516944885 101.88388940319419 -29.172932859510183Q85.27185253798962 -50.56892626732588 85.27185253798962 -101.32878954708576Q85.27185253798962 -156.66453026980162 95.30782275274396 -208.9242421835661Q105.3437929674983 -261.18395409733057 118.81174267455935 -311.39961913600564Q132.2796923816204 -361.6152841746807 142.85563696175814 -410.89485570788383Q153.43158154189587 -460.17442724108696 154.77552099525928 -508.9499116167426Q155.11150585860014 -530.1421767547727 164.5675737299025 -542.3263151831925Q174.02364160120487 -554.5104536116123 192.44772021472454 -554.5104536116123Q208.31970947235823 -554.5104536116123 223.61566625908017 -545.6904462873936Q238.91162304580212 -536.8704389631748 253.07171093672514 -517.3264726549387L206.64757128804922 -502.9344101548195Q248.75946777313948 -590.3103583976626 300.623593993485 -638.1584313958883Q352.48772021383047 -686.006504394114 411.7837880849838 -686.006504394114Q475.0318623036146 -686.006504394114 508.74393578991294 -653.6066325679421Q542.4560092762113 -621.2067607417703 559.6280437000096 -552.2189709469676Q576.8000781238079 -483.23118115216494 588.5440493151546 -372.7274980470538Q597.0000292956829 -295.06360498070717 610.3959812000394 -239.97973266616464Q623.7919331043959 -184.8958603516221 637.2918684072793 -147.18397729471326Q650.7918037101626 -109.47209423780441 660.0837685540318 -83.86419824138284Q669.3757333979011 -58.25630224496126 669.3757333979011 -38.85640722513199Q669.3757333979011 -19.080412596464157 657.7876701653004 -7.840391844511032Q646.1996069326997 3.399628907442093 624.375557616353 3.399628907442093ZM95.98399804532528 -179.9999365210533Q62.51185009628534 -179.9999365210533 46.743760008364916 -193.43198071047664Q30.97566992044449 -206.86402489989996 30.97566992044449 -228.19204784929752Q30.97566992044449 -243.96008056402206 39.96762743964791 -254.532082028687Q48.95958495885134 -265.10408349335194 69.62349267303944 -272.280041500926Q178.7996118143201 -310.35208935290575 318.74367577955127 -328.4000061005354Q458.68773974478245 -346.44792284816504 624.143780760467 -346.44792284816504Q669.5119184553623 -346.44792284816504 685.6519599594176 -334.4199682585895Q701.7920014634728 -322.392013669014 701.7920014634728 -299.1680009737611Q701.7920014634728 -273.1280156224966 677.335918944329 -254.6919294409454Q652.8798364251852 -236.25584325939417 610.5198046863079 -236.25584325939417Q512.8240078091621 -236.25584325939417 441.1200939901173 -230.57585058361292Q369.4161801710725 -224.89585790783167 316.96818163618445 -216.50786425545812Q264.5201831012964 -208.11987060308456 225.74414696916938 -199.6518903784454Q186.96811083704233 -191.1839101538062 156.18806689232588 -185.50391747802496Q125.40802294760942 -179.8239248022437 95.98399804532528 -179.9999365210533ZM847.5198266580701 13.0Q814.1597265601158 13.0 794.759698484093 -19.539981689304113Q775.3596704080701 -52.07996337860823 775.3596704080701 -114.800048828125Q775.3596704080701 -162.44000244140625 787.8596704080701 -223.1719697266817Q800.3596704080701 -283.90393701195717 826.3596704080701 -361.55997558683157Q826.1196801736951 -398.62385400384665 821.3717243634164 -428.61170483380556Q816.6237685531378 -458.5995556637645 808.0238161608577 -490.68740893527865Q799.4238637685776 -522.7752622067928 784.6558920890093 -564.0311835929751Q772.7119086906314 -599.1111469715834 781.8159262686968 -618.4951901845634Q790.9199438467622 -637.8792333975434 823.303937010467 -637.8792333975434Q861.7999633774161 -637.8792333975434 886.3479301743209 -604.2554172351956Q910.8958969712257 -570.6316010728478 923.2399194315076 -489.2801513671875L896.2478813454509 -486.17619482427835Q934.1038857400417 -561.4561020508409 982.0918854959309 -611.0480583496392Q1030.07988525182 -660.6400146484375 1086.4798791483045 -685.3200073242188Q1142.8798730447888 -710.0 1203.6798608377576 -710.0Q1248.319875486195 -710.0 1280.6398828104138 -696.8399963378906Q1312.9598901346326 -683.6799926757812 1333.5598962381482 -660.5799865722656Q1354.1599023416638 -637.47998046875 1363.879903562367 -606.4399719238281Q1373.59990478307 -575.3999633789062 1373.59990478307 -539.6399536132812Q1373.59990478307 -498.1519501954317 1356.2839052714407 -456.7759531252086Q1338.9679057598114 -415.3999560549855 1300.7039418928325 -375.9559726566076Q1262.4399780258536 -336.51198925822973 1200.656055662781 -300.50001953169703Q1138.8721332997084 -264.48804980516434 1049.4962851554155 -233.8480961918831Q1109.2487822249532 -193.3039394542575 1189.0130927711725 -157.70800952240825Q1268.7774033173919 -122.112079590559 1356.7854946255684 -97.24818164110184Q1397.569504879415 -86.88024169951677 1411.7855519987643 -74.25620825216174Q1426.0015991181135 -61.63217480480671 1426.0015991181135 -41.991984374821186Q1426.0015991181135 -17.248066894710064 1407.6495488248765 -2.624033447355032Q1389.2974985316396 12.0 1350.7613476514816 12.0Q1326.4733564406633 12.0 1283.3933015093207 -0.003950439393520355Q1240.3132465779781 -12.00790087878704 1188.2291191369295 -32.96783496066928Q1136.144991695881 -53.92776904255152 1083.300793454051 -81.60773120075464Q1030.4565952122211 -109.28769335895777 985.4403662085533 -140.77572363242507Q940.4241372048855 -172.26375390589237 912.4238930642605 -205.1678740233183Q899.423770993948 -222.1439345702529 898.0037270486355 -241.51998901367188Q896.583683103323 -260.89604345709085 906.9116791971028 -277.0680778808892Q917.2396752908826 -293.2401123046875 937.3596704080701 -299.4801025390625Q1028.1596582010388 -326.4400634765625 1089.7796533182263 -357.77204052731395Q1151.3996484354138 -389.1040175780654 1188.3996484354138 -420.7560019530356Q1225.3996484354138 -452.4079863280058 1241.619649656117 -481.82796923816204Q1257.83965087682 -511.2479521483183 1257.83965087682 -535.1199340820312Q1257.83965087682 -562.0078398436308 1242.9796960428357 -580.1397741697729Q1228.1197412088513 -598.2717084959149 1192.4798486307263 -598.2717084959149Q1160.8399560526013 -598.2717084959149 1126.8600061014295 -582.0317487791181Q1092.8800561502576 -565.7917890623212 1059.3600671365857 -534.4998510740697Q1025.8400781229138 -503.2079130858183 996.2000634744763 -457.3879667967558Q966.5600488260388 -411.5680205076933 943.6600244119763 -352.4360556639731Q920.7599999979138 -293.3040908202529 907.5199792459607 -221.7520820312202Q894.2799584940076 -150.2000732421875 894.2799584940076 -66.67999267578125Q894.2799584940076 -35.16799609363079 889.2439309060574 -17.66799609363079Q884.2079033181071 -0.1679960936307907 874.207872800529 6.416001953184605Q864.2078422829509 13.0 847.5198266580701 13.0Z"/></svg></a>
+    <div class="links">
+      <a href="about.html" aria-current="page">About</a>
+      <a href="resume.pdf" class="ext" target="_blank" rel="noopener">Resume<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a href="mailto:aashishreddy66@gmail.com" class="ext cta">Mail me<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap intro" id="top">
+    <p class="eyebrow rv-up">About</p>
+    <h1 data-split>Ink, lens, then pixels.</h1>
+    <p class="sub rv-up">How a kid with a pen and a camera ended up designing products.<br class="d-br"> Scroll through, or jump to any point.</p>
+    <div class="scroll-cue rv-up" aria-hidden="true">Scroll<i></i></div>
+  </div>
+
+  <section class="reel" id="reel" aria-label="My story">
+    <div class="reel-pin">
+      <div class="track" id="track"></div>
+      <span class="tc" id="tc" aria-hidden="true">2008</span>
+      <div class="tl" id="tl">
+        <div class="tl-strip" id="strip"><div class="ticks"></div><div class="tl-clips" id="tlClips" role="group" aria-label="Jump to a point in time"></div></div>
+        <div class="head" aria-hidden="true"></div>
+      </div>
+      <p class="hint" id="hint">Scroll to scrub · click a clip to jump</p>
+      <a class="next-up" id="nextUp" href="#photography">Photography below<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+  </section>
+  <div class="after"></div>
+
+  <section class="photos" id="photography" aria-label="Photography">
+    <div class="wrap photo-head">
+      <p class="eyebrow">Photography</p>
+      <h2>Through the lens</h2>
+      <p class="sub">It started with a Coolpix at twelve. I still shoot whenever I can.</p>
+    </div>
+    <div class="bento" id="bento"></div>
+  </section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="foot-in">
+    <div class="reveal">
+      <h2 data-split>Have something that needs simplifying? <em>Let's talk.</em></h2>
+      <a class="mail" href="mailto:aashishreddy66@gmail.com">aashishreddy66@gmail.com<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+    <ul class="flinks reveal">
+      <li><a href="resume.pdf" target="_blank" rel="noopener">Resume<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/aashish-reddy-a0197b152" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      
+      
+    </ul>
+  </div>
+  <div class="base">
+    <span>© 2026 Aashish · Bengaluru, India</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="x" id="lbX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="pv" id="lbP" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="nx" id="lbN" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+
+<script>
+{
+  // ---- Your photos: set src to an image path (e.g. "photos/01.jpg"); leave null for a placeholder frame.
+  // ar: 16/9 (landscape) or 9/16 (portrait). ROWS groups photos into rows of up to 3;
+  // keep one landscape + two portraits per row so the rows stay the same height.
+  const L = 16/9, P = 9/16;
+  const PHOTOS = [
+    {src:null, ar:P, cap:'Frame 01'}, {src:null, ar:L, cap:'Frame 02'}, {src:null, ar:P, cap:'Frame 03'},
+    {src:null, ar:L, cap:'Frame 04'}, {src:null, ar:P, cap:'Frame 05'}, {src:null, ar:P, cap:'Frame 06'},
+    {src:null, ar:P, cap:'Frame 07'}, {src:null, ar:P, cap:'Frame 08'}, {src:null, ar:L, cap:'Frame 09'},
+    {src:null, ar:P, cap:'Frame 10'}, {src:null, ar:L, cap:'Frame 11'}, {src:null, ar:P, cap:'Frame 12'}
+  ];
+  // Each row = one 16:9 + two 9:16, so every row has the same height
+  const ROWS = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11]];
+
+  // ---- The story. Edit text here.
+  const ACTS = [
+    {t:'The first strokes', g:'Grade 4', p:['In grade 4, I learned calligraphy at school. Slow, careful strokes taught me spacing, rhythm and patience.']},
+    {t:'The first frame', g:'Age 12', p:['I was twelve when I got a Nikon Coolpix, and from then on I didn’t put it down. I photographed street dogs, monsoon puddles, and my grandmother pretending not to notice the lens.','Long before I knew the words, I was learning composition: where the light falls, what belongs in the frame, and what to cut.']},
+    {t:'Bending pixels', g:'Age 16', p:['By sixteen, taking photos wasn’t enough. I wanted to bend them, so I found Photoshop. I spent hours on layers, masks and blend modes.','One night I realised I wasn’t editing a photo anymore. I was building something from nothing. That was the first time I designed anything, though I had no word for it yet.']},
+    {t:'Two lives at BITS', g:'BITS Pilani', p:['Then came BITS Pilani, and two very different lives. By day, engineering taught me to take problems apart, find the root cause, and build systems that don’t break.','By night, the Photography and Design clubs had me designing posters and T-shirts until the guards switched off the lights. Logic on one side, craft on the other, and I was sure they’d never meet.']},
+    {t:'The free coffee', g:'Final year', p:['In my final year, I walked into a UX talk by Anudeep Ayyagari mostly for the free coffee. I walked out with a career.','Design was problem-solving you could see and feel, and it needed both halves of me.']},
+    {t:'The safe path', g:'COVID', p:['The universe had other plans. I already had a PPO for a backend role. Then COVID hit and every plan went out the window, so I took the safe path.'], q:'The code compiled, but I didn’t.'},
+    {t:'The leap', g:'Abhyas', p:['Something was missing. So I did the scariest thing I’ve ever done: I quit with no backup and no offer, just a hunch I couldn’t ignore.','I went all in. Tutorials at 2 a.m., redesigns of apps that didn’t need redesigning, notebooks full of wireframes. My first real test was Abhyas, a project for a friend at BITS. I approached it like an engineer and crafted it like a photographer. It won Amazon’s Best Educational Skill award, and the hunch turned out to be right.']},
+    {t:'Now', g:'Verse, 2021–', p:['Since 2021, I’ve been a Product Designer at VerSe Innovation. The engineer in me asks why something is broken. The photographer in me asks how it should feel once it’s fixed.'], q:'I’m still framing things. The frames are just bigger now.'}
+  ];
+  const pad = n => String(n).padStart(2, '0');
+  // Timeline markers. Edit these to real years if you like.
+  const WHEN = ['Grade 4', 'Age 12', 'Age 16', 'BITS Pilani', 'Final year', '2020', '2020–21', '2021 →'];
+  // Year for each point, shown on the timeline strip and playhead (born 1999, BITS 2016–2020)
+  const YEAR = ['2008', '2011', '2015', '2016', '2019', '2020', '2020–21', '2021 →'];
+  const TC = YEAR;
+  // Soft tint and deep ink per point: apricot, indigo, emerald, rose, sky, violet, amber
+  const HUE = [['#e8f7f6','#0f766e'],['#fff1e8','#c2410c'],['#eef1ff','#4338ca'],['#e9f8f0','#047857'],['#fdeef5','#be185d'],['#eaf5fd','#0369a1'],['#f3efff','#6d28d9'],['#fff6e0','#b45309']];
+  // Short story per point, shown under each card
+  const SHORT = [
+    'In grade 4, I learned calligraphy at school. It taught me spacing, rhythm and patience, one stroke at a time.',
+    'I got a Nikon Coolpix and never put it down. I learned composition before I knew the word.',
+    'Photos weren’t enough, so I found Photoshop. Somewhere in the layers, I started designing.',
+    'Engineering by day, posters and T-shirts for the Photography and Design clubs by night.',
+    'I went to a UX talk by Anudeep Ayyagari for the free coffee and walked out with a career.',
+    'COVID hit, and I took the safe path: a backend role from my PPO.',
+    'I quit with no backup. My first project, Abhyas, won Amazon’s Best Educational Skill award.',
+    'Product Designer at VerSe Innovation since 2021, turning messy problems into products that feel simple.'
+  ];
+  const LINE = ['Where my eye for detail began.', 'Learning composition before I knew the word.', 'The first time I built something from nothing.', 'Logic by day, craft by night.', 'Went for the coffee. Left with a career.', 'The code compiled, but I didn’t.', 'Quit with no backup, just a hunch.', 'Still framing things. The frames are just bigger.'];
+  const track = document.getElementById('track'), tlClips = document.getElementById('tlClips'), strip = document.getElementById('strip');
+  const pin = document.querySelector('.reel-pin'), reel = document.getElementById('reel'), tl = document.getElementById('tl'), tc = document.getElementById('tc'), hint = document.getElementById('hint'), nextUp = document.getElementById('nextUp');
+  const clips = [], marks = [];
+  ACTS.forEach((a, i) => {
+    const c = document.createElement('article'); c.className = 'clip';
+    c.style.setProperty('--t', HUE[i][0]); c.style.setProperty('--i', HUE[i][1]);
+    c.innerHTML = '<div class="fr sq"><div class="top"><span class="no"></span><span class="ix">' + pad(i + 1) + ' / ' + pad(ACTS.length) + '</span></div><p class="q"></p></div><div class="cap"><p class="d"></p></div>';
+    c.querySelector('.no').innerHTML = WHEN[i].replace(/–/g, '<i class="dash">–</i>').replace(/ ?→/g, '<i class="arr">→</i>');
+    c.querySelector('.q').textContent = LINE[i];
+    c.querySelector('.d').textContent = SHORT[i];
+    track.appendChild(c); clips.push(c);
+    const m = document.createElement('button'); m.type = 'button'; m.textContent = YEAR[i];
+    m.style.setProperty('--t', HUE[i][0]); m.style.setProperty('--i', HUE[i][1]);
+    m.setAttribute('aria-label', YEAR[i] + ', ' + WHEN[i] + ': ' + a.t);
+    m.addEventListener('click', () => go(i));
+    tlClips.appendChild(m); marks.push(m);
+  });
+  const N = ACTS.length, CW = 126, GAP = 4;  // clip + gap = 130px: 10 small ticks per clip, a tall tick every 5
+  marks.forEach(m => m.style.width = CW + 'px');
+  const stripW = N * CW + (N - 1) * GAP;
+  strip.style.width = stripW + 'px';
+  let dist = 0, actNow = -1;
+  function size() {
+    const last = clips[N - 1], first = clips[0];
+    dist = Math.max(0, (last.offsetLeft + last.offsetWidth / 2) - (first.offsetLeft + first.offsetWidth / 2));
+    reel.style.height = (innerHeight + dist * 1.3) + 'px';
+    tick();
+  }
+  function prog() {
+    const r = reel.getBoundingClientRect(), span = reel.offsetHeight - innerHeight;
+    return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+  }
+  function tick() {
+    const p = prog(), vw = track.clientWidth, first = clips[0];
+    const c0 = first.offsetLeft + first.offsetWidth / 2;
+    track.style.transform = 'translateX(' + (vw / 2 - c0 - p * dist) + 'px)';
+    const tw = tl.clientWidth, x = p * (stripW - CW) + CW / 2;
+    strip.style.transform = 'translateX(' + (tw / 2 - x) + 'px)';
+    const i = Math.min(N - 1, Math.round(p * (N - 1)));
+    if (i !== actNow) {
+      actNow = i;
+      clips.forEach((c, j) => { c.classList.toggle('on', j === i); });
+      pin.style.setProperty('--cur', HUE[i][1]);
+      marks.forEach((m, j) => { m.classList.toggle('on', j === i); m.setAttribute('aria-current', j === i ? 'step' : 'false'); });
+      tc.textContent = TC[i];
+    }
+    hint.style.opacity = p > .02 ? 0 : 1;
+    nextUp.classList.toggle('vis', p > .02);
+  }
+  function go(i) {
+    const span = reel.offsetHeight - innerHeight, top = reel.getBoundingClientRect().top + scrollY;
+    scrollTo({top: top + span * (i / (N - 1)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }
+  let raf = 0;
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; tick(); }); }, {passive: true});
+  addEventListener('resize', size);
+  document.fonts && document.fonts.ready.then(size);
+  size();
+
+  // ---- Plain grey placeholder frames (replaced by your photos)
+  const frame = (i, ar) => {
+    const W = 720, H = Math.round(W / ar), c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d'); x.fillStyle = '#efefed'; x.fillRect(0, 0, W, H);
+    return c.toDataURL('image/png');
+  };
+  PHOTOS.forEach((p, i) => { if (!p.src) p.src = frame(i, p.ar || 1.5); });
+
+  // ---- Bento grid
+  const bento = document.getElementById('bento');
+  ROWS.forEach(r => {
+    const row = document.createElement('div'); row.className = 'brow';
+    r.slice(0, 3).forEach(i => {
+      const p = PHOTOS[i]; if (!p) return;
+      const b = document.createElement('button'); b.type = 'button';
+      b.className = 'tile sq ' + (p.ar >= 1 ? 'L' : 'P');
+      b.style.setProperty('--ar', p.ar);
+      b.setAttribute('aria-label', 'Open ' + p.cap); b.dataset.unmask = '';
+      const img = document.createElement('img'); img.src = p.src; img.alt = ''; img.loading = 'lazy';
+      b.append(img); b.addEventListener('click', () => openLb(i));
+      row.appendChild(b);
+    });
+    bento.appendChild(row);
+  });
+
+  // ---- Lightbox
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+  let cur = 0, lastFocus = null;
+  const show = i => { cur = (i + PHOTOS.length) % PHOTOS.length; lbImg.src = PHOTOS[cur].src; lbCap.textContent = PHOTOS[cur].cap; };
+  const openLb = i => { lastFocus = document.activeElement; show(i); lb.classList.add('open'); document.getElementById('lbX').focus(); };
+  const closeLb = () => { lb.classList.remove('open'); if (lastFocus) lastFocus.focus(); };
+  document.getElementById('lbX').addEventListener('click', closeLb);
+  document.getElementById('lbP').addEventListener('click', () => show(cur - 1));
+  document.getElementById('lbN').addEventListener('click', () => show(cur + 1));
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  // ---- Footer reveal
+  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), {threshold: .12});
+  document.querySelectorAll('.reveal').forEach(el => rio.observe(el));
+}
+</script>
+<script src="squircle.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
