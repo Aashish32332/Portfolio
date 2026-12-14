@@ -123,6 +123,9 @@ html.leaving main,html.leaving footer{opacity:0;transform:translateY(-10px);tran
   ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
 
+/* Phones: no hover arrows or icons in the top nav, even after a tap */
+@media (hover:none),(max-width:600px){.links .ext svg{display:none}}
+
 /* Phones: drop live background blur on fixed bars, it is costly while scrolling */
 @media (pointer:coarse){
   .nav-wrap.scrolled .nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(255 255 255 / .96)}
