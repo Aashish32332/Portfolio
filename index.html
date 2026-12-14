@@ -84,11 +84,14 @@ html,body{background:#fff}
 .cover-armor .am-w{margin:0;font:700 clamp(34px,6.2vw,76px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:.22em;margin-right:-.22em;color:#1f4a33}
 .cover-armor .am-t{margin:clamp(12px,1.6vw,20px) 0 0;font:500 clamp(15px,1.5vw,20px)/1.35 Inter,sans-serif;color:#4c6b57}
 .cover-armor .am-s{display:inline-block;margin-top:clamp(18px,2.4vw,30px);padding:8px 14px;border-radius:999px;background:rgb(31 74 51 / .08);font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#1f4a33}
+/* Safari leaves a dark hairline where the clipped phones meet the card edge: cover it with the card's own bottom colour */
+.stage.cover-d::before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;z-index:6;background:#fdf3dc;pointer-events:none}
+.stage.cover-d.cover-am::before{background:#e1efe5}
 .stage.cover-d.cover-am{background:linear-gradient(0deg,#e1efe5 0%,#f1f8f3 28%,#fff 58%)}
 .proj.soon .stage::after{content:"";position:absolute;inset:0;z-index:4;background:rgb(255 255 255 / .5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .35s;pointer-events:none}
 .proj.soon .lock{position:absolute;left:50%;top:50%;z-index:5;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:#ececea;color:#111;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .06);font:500 15px/1 Inter,sans-serif;opacity:0;transform:translate(-50%,calc(-50% + 8px));transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
 .proj.soon .lock svg{width:15px;height:15px}
-.proj.soon:hover .stage::after{opacity:1}.proj.soon:hover .lock{opacity:1;transform:translate(-50%,-50%)}
+.proj.soon:hover .stage::after{opacity:1}@media (hover:none){.proj.soon .stage::after{display:none}}.proj.soon:hover .lock{opacity:1;transform:translate(-50%,-50%)}
 .proj.soon .lock{line-height:1}.proj.soon .lock .le{font-weight:400;font-size:.95em;line-height:1;display:block;transform:translateY(-.05em)}
 @media (hover:none){.proj.soon .lock{opacity:1;left:auto;right:2.4cqw;top:4.6cqw;transform:translateY(-50%);padding:5px 10px;font-size:11.5px;gap:5px}}
 .proj .view{position:absolute;left:50%;top:50%;z-index:5;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:#111;color:#fff;font:500 15px/1 Inter,sans-serif;white-space:nowrap;opacity:0;transform:translate(-50%,calc(-50% + 8px));transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
