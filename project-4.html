@@ -231,7 +231,7 @@
 
 /* 9 dynamic colour */
 .dyn{position:relative;height:280vh;height:280svh}
-.dyn .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,4.4vh,44px);padding:80px var(--gx) 40px;background:var(--c,#6a4230);transition:background-color 1s ease;color:#fff;text-align:center;--ink:#fff;--mute:rgb(255 255 255 / .7)}
+.dyn .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,4.4vh,44px);padding:80px var(--gx) 40px;background-color:var(--c,#996753);background-image:linear-gradient(180deg,rgb(0 0 0 / 0) 0%,rgb(0 0 0 / .3) 70%);transition:background-color 1s ease;color:#fff;text-align:center;--ink:#fff;--mute:rgb(255 255 255 / .7)}
 .dyn h2{margin:0;font-size:clamp(40px,4.6vw,76px)}
 .dyn .eb{margin-bottom:12px}
 .mp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;width:min(520px,90vw);padding:16px;border-radius:22px;background:rgb(255 255 255 / .1);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .14);text-align:left}
@@ -242,6 +242,9 @@
 .mp .hex{display:block;margin-top:6px;font:500 12.5px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.2em;color:rgb(255 255 255 / .65)}
 .meter{position:relative;margin-top:16px;height:6px;border-radius:999px;background:rgb(255 255 255 / .18)}
 .meter i{position:absolute;left:0;top:0;bottom:0;width:var(--m,40%);border-radius:inherit;background:#fff;transition:width .9s cubic-bezier(.2,.75,.15,1)}
+.mp .hex{display:flex;align-items:center;gap:8px;letter-spacing:.14em}.mp .hex .sw{width:12px;height:12px;border-radius:4px;background:var(--c,#996753);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .35);transition:background-color 1s ease}
+.meter s{position:absolute;left:0;top:0;bottom:0;width:var(--a,20%);border-radius:inherit;background:rgb(255 255 255 / .35);transition:width .9s cubic-bezier(.2,.75,.15,1)}
+.mrow em{font-style:normal;text-decoration:line-through;text-decoration-color:rgb(255 255 255 / .5)}
 .meter u{position:absolute;top:-5px;bottom:-5px;left:calc(3.5 / 20 * 100%);width:1.5px;background:#fff;opacity:.7}
 .mrow{display:flex;justify-content:space-between;margin-top:9px;font:500 12px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgb(255 255 255 / .65)}
 .mrow b{display:inline;font:inherit;color:#fff}
@@ -476,12 +479,12 @@ body,button,input{font-family:"Bricolage Grotesque",sans-serif}
 <div class="pin" id="dynPin">
 <div><p class="eb">The hard part</p><h2 class="sf">Every story wears its own colour.</h2></div>
 <div class="mp">
-<div class="cv" id="covers"><img loading="lazy" decoding="async" alt="Agare ka Joota cover" class="on" src="img/cover-joota.jpg"/><img loading="lazy" decoding="async" alt="Karm Kaand cover" src="img/cover-karm.jpg"/><img loading="lazy" decoding="async" alt="Romance story cover" src="img/cover-moon.jpg"/><img loading="lazy" decoding="async" alt="Geeta Saar cover" src="img/cover-geeta.jpg"/></div>
-<div><b id="mpT">Agare ka Joota</b><span class="hex" id="mpC">#6A4230</span>
-<div class="meter" id="meter"><i></i><u title="AA minimum 4.5:1"></u></div>
-<div class="mrow"><span>Contrast with white</span><span><b id="mpR">8.6:1</b> · AA ✓</span></div></div>
+<div class="cv" id="covers"><img loading="lazy" decoding="async" alt="Agare ka Joota cover" class="on" src="img/cover-joota.jpg"/><img loading="lazy" decoding="async" alt="Karm Kaand cover" src="img/cover-karm.jpg"/><img loading="lazy" decoding="async" alt="Rahul aur Anjali ki DDLJ cover" src="img/cover-ddlj.jpg"/><img loading="lazy" decoding="async" alt="Geeta Saar cover" src="img/cover-geeta.jpg"/></div>
+<div><b id="mpT">Agare ka Joota</b><span class="hex"><i class="sw" id="mpS"></i><span id="mpC">#996753</span> + black gradient</span>
+<div class="meter" id="meter"><s></s><i></i><u title="AA minimum 4.5:1"></u></div>
+<div class="mrow"><span>Contrast with white</span><span><em id="mpA">4.8</em> → <b id="mpR">8.0:1</b> · AA ✓</span></div></div>
 </div>
-<div class="steps4"><span data-n="01">Extract from cover</span><span data-n="02">Check contrast</span><span data-n="03">Fall back if it fails</span><span data-n="04">One logic, every surface</span></div>
+<div class="steps4"><span data-n="01">Pick a solid colour from the cover</span><span data-n="02">Lay a black gradient on top</span><span data-n="03">Check contrast with white</span><span data-n="04">One logic, every surface</span></div>
 </div>
 </section>
 <section class="sec imp">
@@ -577,7 +580,7 @@ body,button,input{font-family:"Bricolage Grotesque",sans-serif}
   let cur = -1;
 
   // Dynamic colour
-  const DYN = [['Agare ka Joota','#6A4230',8.6],['Karm Kaand','#773C29',8.5],['Top pick','#191D30',16.7],['Geeta Saar','#8C371F',7.8]];
+  const DYN = [['Agare ka Joota','#996753',8.0,4.8],['Karm Kaand','#872F1B',12.3,8.6],['Rahul aur Anjali ki DDLJ','#429EAE',5.7,3.1],['Geeta Saar','#EC6E47',5.7,3.0]];
   const dyn = $('#dyn'), dynPin = $('#dynPin'), covers = [...document.querySelectorAll('#covers img')], meter = $('#meter');
   let dcur = -1;
 
@@ -628,7 +631,8 @@ body,button,input{font-family:"Bricolage Grotesque",sans-serif}
       dcur = di;
       dynPin.style.setProperty('--c', DYN[di][1]);
       covers.forEach((c, j) => c.classList.toggle('on', j === di));
-      $('#mpT').textContent = DYN[di][0]; $('#mpC').textContent = DYN[di][1]; $('#mpR').textContent = DYN[di][2] + ':1';
+      $('#mpT').textContent = DYN[di][0]; $('#mpC').textContent = DYN[di][1]; $('#mpR').textContent = DYN[di][2].toFixed(1) + ':1'; $('#mpA').textContent = DYN[di][3].toFixed(1);
+      meter.style.setProperty('--a', Math.min(100, (DYN[di][3] - 1) / 20 * 100) + '%');
       meter.style.setProperty('--m', Math.min(100, (DYN[di][2] - 1) / 20 * 100) + '%');
     }
     }
