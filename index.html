@@ -129,14 +129,21 @@ html,body{background:#fff}
 .cover-r .trio .c{--w:25cqw}
 .stage.cover-r{aspect-ratio:16/10}
 
-/* Josh cover v3: two upright phones cropped at the top, white ground with a soft warm gradient from below */
+/* Josh cover v3: two upright iPhones (black titanium) cropped at the top, white ground with a soft warm gradient from below */
 .stage.cover-d{height:auto!important;aspect-ratio:1435/973;border:0;container-type:inline-size;background:linear-gradient(0deg,#fdf3dc 0%,#fefaf0 28%,#fff 58%)}
-.cover-d .dph{--w:37.6cqw;position:absolute;bottom:13.4%;width:var(--w);aspect-ratio:600/1290;padding:calc(var(--w)*.03);border-radius:calc(var(--w)*.17);background:#1b1e27;box-shadow:inset 0 0 0 calc(var(--w)*.004) #4a4f5e,0 0 0 calc(var(--w)*.003) #0c0d12,0 calc(var(--w)*.05) calc(var(--w)*.1) calc(var(--w)*-.04) rgb(60 45 20 / .22);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.cover-d .dph::before,.cover-d .dph::after{content:"";position:absolute;left:calc(var(--w)*-.009);width:calc(var(--w)*.01);border-radius:2px 0 0 2px;background:#2a2e3a}
-.cover-d .dph::before{top:58%;height:7%}.cover-d .dph::after{top:67%;height:7%}
+.cover-d .dph{--w:37.6cqw;position:absolute;bottom:13.4%;width:var(--w);aspect-ratio:600/1290;padding:calc(var(--w)*.03);border:calc(var(--w)*.016) solid transparent;border-radius:calc(var(--w)*.175);
+  background:linear-gradient(#020203,#020203) padding-box,
+    linear-gradient(90deg,#15171c 0%,#5d616c 1.6%,#9aa0ab 2.6%,#3a3e47 5%,#23262d 12%,#1c1f25 50%,#23262d 88%,#3a3e47 95%,#9aa0ab 97.4%,#5d616c 98.4%,#15171c 100%) border-box;
+  box-shadow:inset 0 0 0 calc(var(--w)*.004) #000,inset 0 0 0 calc(var(--w)*.007) rgb(255 255 255 / .05),0 0 0 calc(var(--w)*.002) #0b0c0f,0 calc(var(--w)*.02) calc(var(--w)*.03) rgb(40 30 15 / .18),0 calc(var(--w)*.09) calc(var(--w)*.16) calc(var(--w)*-.05) rgb(60 45 20 / .3);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.cover-d .dph::after{content:"";position:absolute;inset:calc(var(--w)*-.016);border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgb(255 255 255 / .1),transparent 18%,transparent 82%,rgb(0 0 0 / .25));-webkit-mask:linear-gradient(#000,#000) content-box exclude,linear-gradient(#000,#000);mask:linear-gradient(#000,#000) content-box exclude,linear-gradient(#000,#000);padding:calc(var(--w)*.016)}
+.cover-d .dph i{position:absolute;width:calc(var(--w)*.013);border-radius:calc(var(--w)*.006);background:linear-gradient(90deg,#14161a,#6e737d 45%,#2b2e35);box-shadow:0 0 0 .5px rgb(0 0 0 / .5)}
+.cover-d .dph .b1{left:calc(var(--w)*-.028);top:30%;height:6.5%}
+.cover-d .dph .b2{left:calc(var(--w)*-.028);top:39%;height:6.5%}
+.cover-d .dph .b3{right:calc(var(--w)*-.028);top:33%;height:10%;background:linear-gradient(270deg,#14161a,#6e737d 45%,#2b2e35)}
 .cover-d .dph.l{left:9.4%}.cover-d .dph.r{left:53%}
-.cover-d .dsc{position:relative;width:100%;height:100%;border-radius:calc(var(--w)*.145);overflow:hidden;background:#fff}
-.cover-d .dsc img{position:absolute;left:0;top:0;width:100%;height:auto;inset:0 auto auto 0;object-fit:initial}
+.cover-d .dsc{position:relative;width:100%;height:100%;border-radius:calc(var(--w)*.14);overflow:hidden;background:#fff;box-shadow:0 0 0 1px #000}
+.cover-d .dsc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgb(255 255 255 / .1) 0%,rgb(255 255 255 / .03) 30%,transparent 45%);pointer-events:none}
+.cover-d .dsc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .proj:hover .cover-d .dph.l{transform:translateY(-1.2cqw)}
 .proj:hover .cover-d .dph.r{transform:translateY(-1.2cqw);transition-delay:.06s}
 
@@ -198,8 +205,8 @@ html,body{background:#fff}
   </header>
   <a class="proj reveal sq" href="project-4.html">
     <div class="stage sq cover-d">
-      <div class="dph l" aria-hidden="true"><div class="dsc"><img src="img/s-home.webp" alt="" loading="lazy" decoding="async"></div></div>
-      <div class="dph r" aria-hidden="true"><div class="dsc"><img src="img/s-player.webp" alt="" decoding="async"></div></div>
+      <div class="dph l" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><div class="dsc"><img src="img/s-home.webp" alt="" loading="lazy" decoding="async"></div></div>
+      <div class="dph r" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><div class="dsc"><img src="img/s-player.webp" alt="" decoding="async"></div></div>
     </div>
     <div class="info">
       <h2>Josh Audio &amp; Video Stories</h2><span class="num">01</span>
