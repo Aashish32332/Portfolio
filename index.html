@@ -7,7 +7,7 @@
 <title>Aashish — Product Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('fl')</script>
 <style>
@@ -97,7 +97,38 @@ html,body{background:#fff}
 .proj:hover .trio .c{transform:translateX(-50%) translateY(-8px)}
 .proj:hover .trio .l{transform:translateX(calc(-50% - var(--w) * 1.28))}
 .proj:hover .trio .r{transform:translateX(calc(-50% + var(--w) * 1.28))}
+/* Josh cover: real app screens in phone mocks on a pastel ground */
+.cover-m{height:auto!important;aspect-ratio:16/10;border:0;container-type:inline-size;background:radial-gradient(70% 60% at 50% 8%,#fff7f0 0%,transparent 70%),radial-gradient(60% 70% at 100% 100%,#f8d9e4 0%,transparent 70%),radial-gradient(60% 70% at 0% 100%,#fde2c8 0%,transparent 70%),#fbe8dc}
+.cover-m .trio .ph{--w:27cqw;box-shadow:0 1px 1px rgb(0 0 0 / .25),0 calc(var(--w)*.04) calc(var(--w)*.08) -2px rgb(90 40 20 / .22),0 calc(var(--w)*.2) calc(var(--w)*.35) calc(var(--w)*-.08) rgb(110 50 25 / .38),inset 0 0 0 .5px rgb(255 255 255 / .35)}
+.cover-m .trio .ph::before{content:"";position:absolute;left:calc(var(--w)*-.026);top:19%;width:calc(var(--w)*.014);height:5%;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#b5b5b5,#4a4a4a);box-shadow:0 calc(var(--w)*.17) 0 #6a6a6a,0 calc(var(--w)*.31) 0 #6a6a6a}
+.cover-m .trio .scr::after{z-index:2;background:linear-gradient(118deg,rgb(255 255 255 / .16) 0%,rgb(255 255 255 / .04) 28%,transparent 42%),linear-gradient(180deg,transparent 80%,rgb(0 0 0 / .08))}
+.cover-m .trio .scr{box-shadow:inset 0 0 0 1px rgb(0 0 0 / .6)}
+.cover-m .trio .c{top:9%;z-index:2}
+.cover-m .trio .l,.cover-m .trio .r{--w:22cqw;top:21%;filter:none}
+.cover-m .trio .l{transform:translateX(calc(-50% - var(--w) * 1.25)) rotate(-4deg)}
+.cover-m .trio .r{transform:translateX(calc(-50% + var(--w) * 1.25)) rotate(4deg)}
+.proj:hover .cover-m .trio .l{transform:translateX(calc(-50% - var(--w) * 1.33)) rotate(-6deg)}
+.proj:hover .cover-m .trio .r{transform:translateX(calc(-50% + var(--w) * 1.33)) rotate(6deg)}
 @media (max-width:600px){.trio .ph{--w:34vw}.trio .l,.trio .r{--w:29vw}}
+/* Josh cover v2: one tilted, realistic phone on a pastel ground, a handwritten note and floating coins */
+.cover-r{aspect-ratio:16/10;background:radial-gradient(55% 70% at 74% 55%,#fbe1e1 0%,rgb(251 225 225 / 0) 70%),linear-gradient(160deg,#fdfaf6,#f8f1ec)}
+.cover-r .glow{position:absolute;left:58cqw;top:30cqw;width:30cqw;height:12cqw;border-radius:50%;background:rgb(120 60 40 / .28);filter:blur(5cqw);transform:rotate(-8deg)}
+.cover-r .tilt{position:absolute;inset:0;perspective:140cqw}
+.cover-r .trio{transform-style:preserve-3d}
+.cover-r .trio .c{--w:25cqw;left:auto;right:16cqw;top:6cqw;transform:rotateY(-20deg) rotateX(9deg) rotateZ(6deg);transform-origin:50% 40%;transition:transform 1s cubic-bezier(.2,.7,.2,1);box-shadow:-1px 0 0 #9a9a9a,-3px 1px 0 #5a5a5a,-5px 2px 0 #3a3a3a,-6px 3px 1px #2a2a2a,0 calc(var(--w)*.05) calc(var(--w)*.06) -2px rgb(60 30 20 / .3),calc(var(--w)*-.12) calc(var(--w)*.28) calc(var(--w)*.4) calc(var(--w)*-.06) rgb(90 40 25 / .35)}
+.cover-r .trio .c::before{display:block}
+.proj:hover .cover-r .trio .c{transform:rotateY(-14deg) rotateX(7deg) rotateZ(4deg) translateY(-1.2cqw)}
+.cover-r .note{position:absolute;left:21cqw;top:11cqw;margin:0;font:500 max(13px,3.3cqw)/1.15 Caveat,"Segoe Print",cursive;color:#2b2e4a;transform:rotate(-6deg);text-align:center}
+.cover-r .arrow{position:absolute;left:34cqw;top:20cqw;width:15cqw;color:#2b2e4a;transform:rotate(-4deg)}
+.cover-r .coins{position:absolute;left:28cqw;top:36cqw;width:22cqw;height:20cqw;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.cover-r .coins img{position:absolute;inset:auto;object-fit:contain;filter:drop-shadow(0 1.4cqw 1.6cqw rgb(120 60 0 / .35))}
+.cover-r .coins img:nth-child(1){left:0;top:5cqw;width:11cqw;height:11cqw;transform:rotate(-18deg)}
+.cover-r .coins img:nth-child(2){left:8cqw;top:0;width:13cqw;height:13cqw;transform:rotate(10deg)}
+.cover-r .coins img:nth-child(3){left:10cqw;top:9cqw;width:9cqw;height:9cqw;transform:rotate(28deg)}
+.proj:hover .cover-r .coins{transform:translateY(-1cqw) rotate(-3deg)}
+.cover-r .trio .c{--w:25cqw}
+.stage.cover-r{aspect-ratio:16/10}
+
 .sticker{position:absolute;left:clamp(16px,2vw,28px);top:clamp(16px,2vw,28px);z-index:2;padding:9px 20px;background:#fff;border:2.5px solid #111;border-radius:999px;box-shadow:0 4px 0 #111;font:700 clamp(14px,1.2vw,18px)/1 "Inter Tight",sans-serif;letter-spacing:-.01em;transform:rotate(-4deg);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
 .proj:hover .sticker{transform:rotate(-8deg) translateY(-2px)}
 .ph-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 clamp(36px,5vw,80px)/1 "Inter Tight",sans-serif;letter-spacing:-.045em;color:#ecece9}
@@ -155,8 +186,14 @@ html,body{background:#fff}
     <p class="wk-s">A few products I’ve helped shape, and the thinking behind them.</p>
   </header>
   <a class="proj reveal sq" href="project-4.html">
-    <div class="stage sq cover-a">
-      <img src="img/cover-josh.webp" alt="Chrome headphones floating above a stone pedestal in a flower meadow, with music notes and sound waves">
+    <div class="stage sq cover-m cover-r">
+      <div class="glow" aria-hidden="true"></div>
+      <p class="note" aria-hidden="true">stories, right inside<br>the feed you scroll</p>
+      <svg class="arrow" viewBox="0 0 120 70" fill="none" aria-hidden="true"><path d="M8 6c-6 26 8 48 38 52 22 3 44-2 62-14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M96 34l13 10-15 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="coins" aria-hidden="true"><img src="img/coin.svg" alt=""><img src="img/coin.svg" alt=""><img src="img/coin.svg" alt=""></div>
+      <div class="tilt" aria-hidden="true">
+        <div class="trio"><div class="ph c"><div class="scr"><img src="img/s-player.webp" alt="" decoding="async"></div></div></div>
+      </div>
     </div>
     <div class="info">
       <h2>Josh Audio &amp; Video Stories</h2><span class="num">01</span>
