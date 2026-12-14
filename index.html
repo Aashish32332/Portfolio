@@ -18,7 +18,8 @@ COLOUR and TYPE: white, ink black, warm greys; Inter Tight + Inter + JetBrains M
 LAYOUT: bottom-anchored headline, lede and facts strip under a hairline
 */
 /* Solid white behind the status bar and above the nav */
-body::before{content:"";position:fixed;left:0;right:0;top:-120px;height:calc(120px + env(safe-area-inset-top,0px) + 14px);background:#fff;z-index:19;pointer-events:none;box-shadow:0 10px 12px #fff}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 40px);background:#fff;z-index:19;pointer-events:none}
+html,body{background:#fff}
 .nav-wrap{top:calc(env(safe-area-inset-top,0px) + 14px)}
 /* Hero */
 .hz{position:relative;min-height:min(100svh,980px);display:flex;flex-direction:column;justify-content:center;padding:clamp(118px,15vh,140px) max(3vw,12px) clamp(24px,3vh,36px);overflow:hidden}
