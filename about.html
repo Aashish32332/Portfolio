@@ -90,7 +90,7 @@ LAYOUT: centred header, a pinned reel scrubbed by scroll with an editor-style ti
 .photo-head h2{margin:0;font:600 clamp(36px,4.8vw,76px)/1.04 "Inter Tight",sans-serif;letter-spacing:-.045em}
 .photo-head .sub{margin:18px auto 0;max-width:44ch;font-size:clamp(16.5px,1.25vw,19px);line-height:1.55;color:#6f6f6b;text-wrap:balance}
 .photos{padding-bottom:clamp(80px,10vw,140px)}
-.bento{display:flex;flex-wrap:wrap;gap:clamp(6px,.9vw,14px);padding:0 var(--gx)}
+.bento{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,1vw,16px);padding:0 var(--gx)}
 .tile{position:relative;flex:none;padding:0;border:0;border-radius:clamp(6px,.6vw,10px);overflow:hidden;cursor:zoom-in;content-visibility:auto;contain-intrinsic-size:300px 200px}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .6s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
 .tile.ld img{opacity:1;transform:none}
@@ -294,15 +294,15 @@ LAYOUT: centred header, a pinned reel scrubbed by scroll with an editor-style ti
     const cs = getComputedStyle(bento);
     const W = bento.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); if (!W || W === lastW) return; lastW = W;
     const gap = parseFloat(cs.columnGap) || 12;
-    const target = W < 520 ? 150 : W < 900 ? 220 : 300;
-    let row = [], sum = 0;
+    // At most two photos per row. On phones a wide photo gets its own row; tall ones pair up.
+    const phone = W < 600, maxH = phone ? W * 1.25 : Math.min(860, W * .62);
     const place = (items, h) => items.forEach(k => { const t = tiles[k]; t.style.width = (PHOTOS[k].r * h).toFixed(2) + 'px'; t.style.height = h.toFixed(2) + 'px'; t.querySelector('img').sizes = Math.ceil(PHOTOS[k].r * h) + 'px'; });
-    PHOTOS.forEach((p, k) => {
-      row.push(k); sum += p.r;
-      const h = (W - gap * (row.length - 1)) / sum;
-      if (h <= target) { place(row, h - .05); row = []; sum = 0; }
-    });
-    if (row.length) place(row, Math.min(target, (W - gap * (row.length - 1)) / sum));
+    const fit = items => { const sum = items.reduce((a, k) => a + PHOTOS[k].r, 0); place(items, Math.min(maxH, (W - gap * (items.length - 1)) / sum) - .05); };
+    for (let k = 0; k < PHOTOS.length;) {
+      const a = PHOTOS[k], b = PHOTOS[k + 1];
+      if (!b || (phone && (a.r >= 1.1 || b.r >= 1.1))) { fit([k]); k += 1; }
+      else { fit([k, k + 1]); k += 2; }
+    }
   };
   new ResizeObserver(layout).observe(bento); layout();
 
