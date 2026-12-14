@@ -9,7 +9,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('fl')</script>
 <style>
+/* Hold the intro until the web fonts are in, so the headline does not reflow mid-animation */
+html.fl:not(.fr) .hz .w,html.fl:not(.fr) .hz-row,html.fl:not(.fr) .hz-facts>div{animation-play-state:paused}
+html.fl:not(.fr) .hz-k{opacity:0}.hz-k{transition:opacity .5s}
 /*
 VOICE: confident, calm, professional
 IDEA: an editorial opening statement over a faint field of design, code and photography vocabulary
@@ -224,11 +228,14 @@ html,body{background:#fff}
   };
   wrap(h1);
 
-  document.querySelectorAll('.cnt').forEach(el => {
+  const ready = () => document.documentElement.classList.add('fr');
+  if (document.fonts && document.fonts.load) Promise.race([Promise.all(['600 40px "Inter Tight"','500 15px Inter','400 16px "JetBrains Mono"'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 1500))]).then(ready, ready); else ready();
+  const fontsIn = new Promise(r => { const c = () => document.documentElement.classList.contains('fr') ? r() : requestAnimationFrame(c); c(); });
+  document.querySelectorAll('.cnt').forEach(el => fontsIn.then(() => {
     if (reduce) return; const to = +el.dataset.to, t0 = performance.now() + 1350;
     const step = t => { const k = Math.min(1, Math.max(0, (t - t0) / 1000)); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
     el.textContent = '0'; requestAnimationFrame(step);
-  });
+  }));
 
   const hz = document.getElementById('top'), parts = [...document.querySelectorAll('#hzIn > .hz-k, #hzH1, #hzIn > .hz-row')];
   const row = document.querySelector('.hz-row'); row.addEventListener('animationend', () => { row.style.animation = 'none'; row.style.opacity = ''; onScroll(); });
