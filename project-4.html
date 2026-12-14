@@ -247,6 +247,12 @@
 .mrow b{display:inline;font:inherit;color:#fff}
 .steps4{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;font:500 12.5px/1 "Bricolage Grotesque",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:rgb(255 255 255 / .7)}
 .steps4 span::before{content:attr(data-n) "  ";color:#fff}
+@media (max-width:600px){
+  .mrow{flex-wrap:wrap;gap:6px 12px;font-size:11px;letter-spacing:.1em;line-height:1.2}.mrow span{white-space:nowrap}
+  .steps4{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(520px,90vw);margin-left:auto;margin-right:auto;text-align:left;font:500 14.5px/1.3 "Bricolage Grotesque",sans-serif;letter-spacing:0;text-transform:none;color:rgb(255 255 255 / .92)}
+  .steps4 span{display:flex;flex-direction:column;gap:10px;padding:14px 14px 16px;border-radius:16px;background:rgb(255 255 255 / .07);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .1)}
+  .steps4 span::before{content:attr(data-n);font-size:11.5px;letter-spacing:.14em;color:rgb(255 255 255 / .5)}
+}
 
 /* 10 impact */
 .bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.2vw,16px);max-width:1180px;margin:clamp(36px,6vh,56px) auto 0;text-align:left}
