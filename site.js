@@ -18,7 +18,8 @@
       const under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find(e => e !== b && !b.contains(e));
       b.classList.toggle('ondark', !!(under && under.closest('.dark, .dyn, .stats, .lb.open')));
     };
-    addEventListener('scroll', () => requestAnimationFrame(tone), {passive: true});
+    let tq = false;
+    addEventListener('scroll', () => { if (tq) return; tq = true; setTimeout(() => requestAnimationFrame(() => { tone(); tq = false; }), 120); }, {passive: true});
     addEventListener('load', tone); tone();
   }
 
