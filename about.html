@@ -90,11 +90,11 @@ LAYOUT: centred header, a pinned reel scrubbed by scroll with an editor-style ti
 .photo-head h2{margin:0;font:600 clamp(36px,4.8vw,76px)/1.04 "Inter Tight",sans-serif;letter-spacing:-.045em}
 .photo-head .sub{margin:18px auto 0;max-width:44ch;font-size:clamp(16.5px,1.25vw,19px);line-height:1.55;color:#6f6f6b;text-wrap:balance}
 .photos{padding-bottom:clamp(80px,10vw,140px)}
-.bento{display:grid;gap:clamp(10px,1.2vw,18px);padding:0 var(--gx)}
-.brow{display:flex;gap:clamp(10px,1.2vw,18px)}
-.tile{flex:var(--ar) 1 0;aspect-ratio:var(--ar);position:relative;padding:0;border:0;border-radius:clamp(8px,.8vw,12px);overflow:hidden;background:#f1f1ef;cursor:pointer}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@media (max-width:600px){.bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:row dense;gap:10px}.brow{display:contents}.tile.L{grid-column:span 2}}
+.bento{display:flex;flex-wrap:wrap;gap:clamp(6px,.9vw,14px);padding:0 var(--gx)}
+.tile{position:relative;flex:none;padding:0;border:0;border-radius:clamp(6px,.6vw,10px);overflow:hidden;cursor:zoom-in;content-visibility:auto;contain-intrinsic-size:300px 200px}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .6s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.tile.ld img{opacity:1;transform:none}
+@media (hover:hover){.tile:hover img{transform:scale(1.03);transition-duration:.6s}}
 /* Lightbox */
 .lb{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:clamp(16px,4vw,56px);background:rgb(16 18 17 / .92)}
 .lb.open{display:flex}
@@ -181,18 +181,9 @@ LAYOUT: centred header, a pinned reel scrubbed by scroll with an editor-style ti
 
 <script>
 {
-  // ---- Your photos: set src to an image path (e.g. "photos/01.jpg"); leave null for a placeholder frame.
-  // ar: 16/9 (landscape) or 9/16 (portrait). ROWS groups photos into rows of up to 3;
-  // keep one landscape + two portraits per row so the rows stay the same height.
-  const L = 16/9, P = 9/16;
-  const PHOTOS = [
-    {src:null, ar:P, cap:'Frame 01'}, {src:null, ar:L, cap:'Frame 02'}, {src:null, ar:P, cap:'Frame 03'},
-    {src:null, ar:L, cap:'Frame 04'}, {src:null, ar:P, cap:'Frame 05'}, {src:null, ar:P, cap:'Frame 06'},
-    {src:null, ar:P, cap:'Frame 07'}, {src:null, ar:P, cap:'Frame 08'}, {src:null, ar:L, cap:'Frame 09'},
-    {src:null, ar:P, cap:'Frame 10'}, {src:null, ar:L, cap:'Frame 11'}, {src:null, ar:P, cap:'Frame 12'}
-  ];
-  // Each row = one 16:9 + two 9:16, so every row has the same height
-  const ROWS = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11]];
+  // ---- Photos live in photos/: pNN-s.webp (640w), pNN-m.webp (1280w), pNN-l.webp (1920w).
+  // name, width/height ratio, average colour (shown while the photo loads)
+  const PHOTOS = [["p01",1.5047,"#684531"],["p02",0.8,"#2f6286"],["p03",0.7562,"#a08873"],["p04",1.3964,"#372b28"],["p05",1.7599,"#4b3421"],["p06",1.3627,"#2d382a"],["p07",1.1658,"#575250"],["p08",1.5,"#77512a"],["p09",1.3398,"#8d6e52"],["p10",1.5,"#4c1e3d"],["p11",0.6667,"#6f5957"],["p12",1.5,"#767f84"],["p13",1.5,"#4c522b"],["p14",1.5,"#505751"],["p15",0.7682,"#674343"],["p16",1.5,"#9a6e49"],["p17",1.4826,"#8a694e"],["p18",1.1852,"#a9885d"],["p19",1.5,"#3c384e"],["p20",1.5,"#584239"],["p21",1.7778,"#68596e"],["p22",1.4612,"#15435b"],["p23",0.6899,"#7b685b"],["p24",1.4222,"#87684b"],["p25",1.6754,"#244051"],["p26",2.1405,"#232a41"],["p27",1.5,"#2b373c"],["p28",1.5,"#775f4c"],["p29",0.6667,"#b2742d"],["p30",1.5,"#5a6878"],["p31",1.3569,"#695e57"],["p32",1.5,"#334443"],["p33",0.8,"#7e7e8c"],["p34",1.5082,"#5b6d74"],["p35",0.8289,"#906533"],["p36",1.5,"#151711"],["p37",1.4758,"#564a42"],["p38",1.3464,"#a68e4e"],["p39",1.2749,"#756d5d"],["p40",1.5,"#151523"],["p41",0.7944,"#65a5cc"],["p42",1.8732,"#777e81"],["p43",1.3685,"#584938"],["p44",1.8426,"#678295"],["p45",0.6667,"#70654f"],["p46",1.6257,"#807f75"],["p47",1.5,"#2b3947"],["p48",1.5547,"#6d6858"],["p49",0.8174,"#808d90"],["p50",2.8444,"#7c837e"],["p51",1.3754,"#9f8a69"],["p52",1.5,"#7f6a59"],["p53",1.2791,"#7f7566"],["p54",1.5,"#64818e"],["p55",1.5,"#77593c"],["p56",1.6638,"#744e2e"],["p57",1.5,"#726d65"],["p58",1.3793,"#596a81"],["p59",1.3943,"#484a50"],["p60",1.5035,"#52563f"],["p61",1.4838,"#8d7561"],["p62",1.5725,"#58828a"],["p63",1.9592,"#331e35"],["p64",1.5973,"#2d2625"]].map(([n,r,c],i)=>({n,r,c,cap:'Frame '+String(i+1).padStart(2,'0')}));
 
   // ---- The story. Edit text here.
   const ACTS = [
@@ -284,35 +275,44 @@ LAYOUT: centred header, a pinned reel scrubbed by scroll with an editor-style ti
   document.fonts && document.fonts.ready.then(size);
   size();
 
-  // ---- Plain grey placeholder frames (replaced by your photos)
-  const frame = (i, ar) => {
-    const W = 720, H = Math.round(W / ar), c = document.createElement('canvas'); c.width = W; c.height = H;
-    const x = c.getContext('2d'); x.fillStyle = '#efefed'; x.fillRect(0, 0, W, H);
-    return c.toDataURL('image/png');
-  };
-  PHOTOS.forEach((p, i) => { if (!p.src) p.src = frame(i, p.ar || 1.5); });
-
-  // ---- Bento grid
+  // ---- Justified gallery: rows fill the width, every photo keeps its shape, images load as you scroll
   const bento = document.getElementById('bento');
-  ROWS.forEach(r => {
-    const row = document.createElement('div'); row.className = 'brow';
-    r.slice(0, 3).forEach(i => {
-      const p = PHOTOS[i]; if (!p) return;
-      const b = document.createElement('button'); b.type = 'button';
-      b.className = 'tile sq ' + (p.ar >= 1 ? 'L' : 'P');
-      b.style.setProperty('--ar', p.ar);
-      b.setAttribute('aria-label', 'Open ' + p.cap); b.dataset.unmask = '';
-      const img = document.createElement('img'); img.src = p.src; img.alt = ''; img.loading = 'lazy';
-      b.append(img); b.addEventListener('click', () => openLb(i));
-      row.appendChild(b);
-    });
-    bento.appendChild(row);
+  const tiles = PHOTOS.map((p, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tile';
+    b.style.background = p.c; b.setAttribute('aria-label', 'Open ' + p.cap);
+    const img = document.createElement('img');
+    img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+    img.srcset = `photos/${p.n}-s.webp 640w, photos/${p.n}-m.webp 1280w`;
+    img.src = `photos/${p.n}-m.webp`;
+    img.addEventListener('load', () => b.classList.add('ld'), {once: true});
+    if (img.complete) b.classList.add('ld');
+    b.append(img); b.addEventListener('click', () => openLb(i));
+    bento.appendChild(b); return b;
   });
+  let lastW = 0;
+  const layout = () => {
+    const cs = getComputedStyle(bento);
+    const W = bento.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); if (!W || W === lastW) return; lastW = W;
+    const gap = parseFloat(cs.columnGap) || 12;
+    const target = W < 520 ? 150 : W < 900 ? 220 : 300;
+    let row = [], sum = 0;
+    const place = (items, h) => items.forEach(k => { const t = tiles[k]; t.style.width = (PHOTOS[k].r * h).toFixed(2) + 'px'; t.style.height = h.toFixed(2) + 'px'; t.querySelector('img').sizes = Math.ceil(PHOTOS[k].r * h) + 'px'; });
+    PHOTOS.forEach((p, k) => {
+      row.push(k); sum += p.r;
+      const h = (W - gap * (row.length - 1)) / sum;
+      if (h <= target) { place(row, h - .05); row = []; sum = 0; }
+    });
+    if (row.length) place(row, Math.min(target, (W - gap * (row.length - 1)) / sum));
+  };
+  new ResizeObserver(layout).observe(bento); layout();
 
   // ---- Lightbox
   const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
   let cur = 0, lastFocus = null;
-  const show = i => { cur = (i + PHOTOS.length) % PHOTOS.length; lbImg.src = PHOTOS[cur].src; lbCap.textContent = PHOTOS[cur].cap; };
+  const big = k => `photos/${PHOTOS[(k + PHOTOS.length) % PHOTOS.length].n}-l.webp`;
+  const show = i => { cur = (i + PHOTOS.length) % PHOTOS.length; lbImg.src = big(cur); lbCap.textContent = (cur + 1) + ' / ' + PHOTOS.length; [cur - 1, cur + 1].forEach(k => { const im = new Image(); im.src = big(k); }); };
+  let sx = 0; lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive: true});
+  lb.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); }, {passive: true});
   const openLb = i => { lastFocus = document.activeElement; show(i); lb.classList.add('open'); document.getElementById('lbX').focus(); };
   const closeLb = () => { lb.classList.remove('open'); if (lastFocus) lastFocus.focus(); };
   document.getElementById('lbX').addEventListener('click', closeLb);
