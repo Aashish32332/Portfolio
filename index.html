@@ -18,7 +18,7 @@ LAYOUT: bottom-anchored headline, lede and facts strip under a hairline
 */
 /* Hero */
 .hz{position:relative;min-height:min(100svh,980px);display:flex;flex-direction:column;justify-content:center;padding:clamp(118px,15vh,140px) max(3vw,12px) clamp(24px,3vh,36px);overflow:hidden}
-.hz-in{position:relative;z-index:1;text-align:center;width:100%;max-width:1240px;margin:0 auto;padding:0 26px;will-change:transform,opacity,filter}
+.hz-in{position:relative;z-index:1;text-align:center;width:100%;max-width:1240px;margin:0 auto;padding:0 26px;will-change:transform,opacity}
 .hz-facts{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;margin:clamp(52px,8vh,80px) auto 0}
 .hz-facts>div{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 clamp(22px,3vw,40px);opacity:0;transform:translateY(10px);animation:chip .7s cubic-bezier(.2,.75,.15,1) forwards}
 .hz-facts>div+div{border-left:1px solid #e6e6e3}
@@ -227,10 +227,11 @@ LAYOUT: bottom-anchored headline, lede and facts strip under a hairline
 
   const hz = document.getElementById('top'), parts = [...document.querySelectorAll('#hzIn > .hz-k, #hzH1, #hzIn > .hz-row')];
   const row = document.querySelector('.hz-row'); row.addEventListener('animationend', () => { row.style.animation = 'none'; row.style.opacity = ''; onScroll(); });
+  const coarse = matchMedia('(pointer: coarse)').matches;
   const onScroll = () => {
     if (reduce) return;
     const p = Math.min(1, Math.max(0, scrollY / (hz.offsetHeight * .8)));
-    parts.forEach(el => { el.style.opacity = 1 - p; el.style.transform = `translateY(${-p * 60}px)`; el.style.filter = `blur(${p * 8}px)`; });
+    parts.forEach(el => { el.style.opacity = 1 - p; el.style.transform = `translateY(${-p * 60}px)`; if (!coarse) el.style.filter = p > 0.001 ? `blur(${p * 8}px)` : ''; });
   };
   addEventListener('scroll', onScroll, {passive: true}); onScroll();
 }
