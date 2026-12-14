@@ -129,6 +129,17 @@ html,body{background:#fff}
 .cover-r .trio .c{--w:25cqw}
 .stage.cover-r{aspect-ratio:16/10}
 
+/* Josh cover v3: two upright phones cropped at the top, white ground with a soft warm gradient from below */
+.stage.cover-d{height:auto!important;aspect-ratio:1435/973;border:0;container-type:inline-size;background:linear-gradient(0deg,#fdf3dc 0%,#fefaf0 28%,#fff 58%)}
+.cover-d .dph{--w:37.6cqw;position:absolute;bottom:13.4%;width:var(--w);aspect-ratio:600/1290;padding:calc(var(--w)*.03);border-radius:calc(var(--w)*.17);background:#1b1e27;box-shadow:inset 0 0 0 calc(var(--w)*.004) #4a4f5e,0 0 0 calc(var(--w)*.003) #0c0d12,0 calc(var(--w)*.05) calc(var(--w)*.1) calc(var(--w)*-.04) rgb(60 45 20 / .22);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.cover-d .dph::before,.cover-d .dph::after{content:"";position:absolute;left:calc(var(--w)*-.009);width:calc(var(--w)*.01);border-radius:2px 0 0 2px;background:#2a2e3a}
+.cover-d .dph::before{top:58%;height:7%}.cover-d .dph::after{top:67%;height:7%}
+.cover-d .dph.l{left:9.4%}.cover-d .dph.r{left:53%}
+.cover-d .dsc{position:relative;width:100%;height:100%;border-radius:calc(var(--w)*.145);overflow:hidden;background:#fff}
+.cover-d .dsc img{position:absolute;left:0;top:0;width:100%;height:auto;inset:0 auto auto 0;object-fit:initial}
+.proj:hover .cover-d .dph.l{transform:translateY(-1.2cqw)}
+.proj:hover .cover-d .dph.r{transform:translateY(-1.2cqw);transition-delay:.06s}
+
 .sticker{position:absolute;left:clamp(16px,2vw,28px);top:clamp(16px,2vw,28px);z-index:2;padding:9px 20px;background:#fff;border:2.5px solid #111;border-radius:999px;box-shadow:0 4px 0 #111;font:700 clamp(14px,1.2vw,18px)/1 "Inter Tight",sans-serif;letter-spacing:-.01em;transform:rotate(-4deg);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
 .proj:hover .sticker{transform:rotate(-8deg) translateY(-2px)}
 .ph-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 clamp(36px,5vw,80px)/1 "Inter Tight",sans-serif;letter-spacing:-.045em;color:#ecece9}
@@ -186,14 +197,9 @@ html,body{background:#fff}
     <p class="wk-s">A few products I’ve helped shape, and the thinking behind them.</p>
   </header>
   <a class="proj reveal sq" href="project-4.html">
-    <div class="stage sq cover-m cover-r">
-      <div class="glow" aria-hidden="true"></div>
-      <p class="note" aria-hidden="true">stories, right inside<br>the feed you scroll</p>
-      <svg class="arrow" viewBox="0 0 120 70" fill="none" aria-hidden="true"><path d="M8 6c-6 26 8 48 38 52 22 3 44-2 62-14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M96 34l13 10-15 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div class="coins" aria-hidden="true"><img src="img/coin.svg" alt=""><img src="img/coin.svg" alt=""><img src="img/coin.svg" alt=""></div>
-      <div class="tilt" aria-hidden="true">
-        <div class="trio"><div class="ph c"><div class="scr"><img src="img/s-player.webp" alt="" decoding="async"></div></div></div>
-      </div>
+    <div class="stage sq cover-d">
+      <div class="dph l" aria-hidden="true"><div class="dsc"><img src="img/s-home.webp" alt="" loading="lazy" decoding="async"></div></div>
+      <div class="dph r" aria-hidden="true"><div class="dsc"><img src="img/s-player.webp" alt="" decoding="async"></div></div>
     </div>
     <div class="info">
       <h2>Josh Audio &amp; Video Stories</h2><span class="num">01</span>
