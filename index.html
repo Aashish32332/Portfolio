@@ -35,7 +35,8 @@ LAYOUT: bottom-anchored headline, lede and facts strip under a hairline
 .org.wm img{display:block;height:14px;width:auto}.org i.lg.tile{background:#fff;border-radius:6px;box-shadow:inset 0 0 0 1px #e6e6e3;overflow:hidden}
 .org i{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#e9e9e6;font:600 12px/1 "Inter Tight",sans-serif;font-style:normal;color:#55554f;font-variant-numeric:tabular-nums}
 @media (max-width:600px){.hz-facts{flex-direction:column;align-items:center;gap:22px}.hz-facts>div+div{border-left:0}}
-@media (max-width:600px){.hz-facts{flex-direction:row;flex-wrap:nowrap;align-items:stretch;gap:0}.hz-facts>div{padding:0 clamp(8px,2.6vw,12px);gap:8px}.hz-facts>div+div{border-left:1px solid #e6e6e3}.hz-facts dt{font-size:9.5px;letter-spacing:.08em}.hz-facts dd{min-height:0}.hz-facts .org{font-size:12px;gap:4px}.hz-facts .org.exp{gap:4px}}
+@media (max-width:600px){.hz-facts{flex-direction:row;flex-wrap:nowrap;align-items:stretch;gap:0}.hz-facts>div{padding:0 clamp(8px,2.6vw,12px);gap:8px}.hz-facts>div+div{border-left:1px solid #e6e6e3}.hz-facts dt{font-size:10.5px;letter-spacing:.08em}.hz-facts dd{min-height:0}.hz-facts .org{font-size:15px;gap:4px}.hz-facts .org.exp{gap:4px}.hz-facts .org .dk{display:none}.hz-facts .org .mb{display:inline}}
+.hz-facts .mb{display:none}
 .hz-k{display:flex;justify-content:center;align-items:center;gap:10px;margin:0 0 clamp(14px,2vh,20px);font:400 clamp(16px,1.35vw,19px)/1 "JetBrains Mono",ui-monospace,monospace;color:#55554f}
 .hz h1{margin:0 0 calc(.2em + clamp(22px,3.4vh,34px));font:600 clamp(40px,6.2vw,104px)/1.02 "Inter Tight","Helvetica Neue",sans-serif;letter-spacing:-.025em}
 .hz h1 .k,.hz h1 .g{display:block}.hz h1 .g{color:#9a9a94}
@@ -131,8 +132,8 @@ LAYOUT: bottom-anchored headline, lede and facts strip under a hairline
       </div>
     </div>
     <dl class="hz-facts">
-      <div><dt>Experience</dt><dd><span class="org exp"><span><i class="cnt" data-to="5">5</i>+</span>Years in design</span></dd></div>
-      <div><dt>Companies</dt><dd><span class="org">VerSe Innovation, Armor</span></dd></div>
+      <div><dt>Experience</dt><dd><span class="org exp"><span><i class="cnt" data-to="5">5</i>+</span><span class="dk">Years in design</span><span class="mb">years</span></span></dd></div>
+      <div><dt>Companies</dt><dd><span class="org"><span>VerSe<span class="dk"> Innovation</span>, Armor</span></span></dd></div>
       <div><dt>Education</dt><dd><span class="org">BITS Pilani</span></dd></div>
     </dl>
   </div>
