@@ -132,6 +132,3 @@ html.leaving main,html.leaving footer{opacity:0;transform:translateY(-10px);tran
   .backbtn{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgb(255 255 255 / .9)}
   .backbtn.ondark{background:rgb(28 28 28 / .82);border-color:rgb(255 255 255 / .12)}
 }
-
-/* Constant soft blur under the status bar / top edge while scrolling */
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 96px);z-index:15;pointer-events:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
