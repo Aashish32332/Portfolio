@@ -77,6 +77,7 @@ html,body{background:#fff}
 .wk-s{margin:18px auto 0;max-width:42ch;font-size:clamp(16.5px,1.25vw,19px);line-height:1.55;color:#6f6f6b;text-wrap:balance}
 /* Work */
 .work{padding:clamp(24px,4vw,56px) var(--gx) clamp(64px,8vw,120px);display:grid;gap:clamp(20px,2.4vw,36px)}
+.work>.proj{width:min(100%,780px);justify-self:center}
 .proj{display:block;color:inherit;background:#f1f1ef;border-radius:clamp(20px,2vw,30px);padding:clamp(8px,.8vw,12px) clamp(8px,.8vw,12px) clamp(20px,2vw,30px)}
 .stage{position:relative;height:clamp(340px,58vh,600px);background:#fff;border:1px solid #e6e6e3;border-radius:clamp(16px,1.6vw,24px);overflow:hidden;box-shadow:0 1px 2px rgb(0 0 0 / .03);will-change:transform;backface-visibility:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
 .proj:hover .stage{transform:translateY(-3px);box-shadow:0 18px 40px -22px rgb(0 0 0 / .25)}
@@ -141,9 +142,9 @@ html,body{background:#fff}
 .cover-d .dph .b2{left:calc(var(--w)*-.028);top:39%;height:6.5%}
 .cover-d .dph .b3{right:calc(var(--w)*-.028);top:33%;height:10%;background:linear-gradient(270deg,#14161a,#6e737d 45%,#2b2e35)}
 .cover-d .dph.l{left:9.4%}.cover-d .dph.r{left:53%}
-.cover-d .dsc{position:relative;width:100%;height:100%;border-radius:calc(var(--w)*.14);overflow:hidden;background:#fff;box-shadow:0 0 0 1px #000}
+.cover-d .dsc{position:relative;width:100%;height:100%;border-radius:calc(var(--w)*.14);overflow:hidden;background:#020203;box-shadow:0 0 0 1px #020203;clip-path:inset(0 round calc(var(--w)*.14));-webkit-clip-path:inset(0 round calc(var(--w)*.14));isolation:isolate;transform:translateZ(0)}
 .cover-d .dsc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgb(255 255 255 / .1) 0%,rgb(255 255 255 / .03) 30%,transparent 45%);pointer-events:none}
-.cover-d .dsc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.cover-d .dsc img{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover;object-position:50% 0}
 .proj:hover .cover-d .dph.l{transform:translateY(-1.2cqw)}
 .proj:hover .cover-d .dph.r{transform:translateY(-1.2cqw);transition-delay:.06s}
 
