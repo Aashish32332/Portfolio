@@ -362,6 +362,23 @@ footer .wrap{display:flex;justify-content:space-between}
   .end{padding:96px 0 88px}
   footer .wrap{flex-wrap:wrap;gap:8px 16px}
 }
+/* phones and tablets: card and mock groups swipe sideways instead of stacking */
+@media (max-width:900px){
+  .vs,.loop,.modes,.principles,.orbs,.next{display:flex;grid-template-columns:none;align-items:stretch;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:none;margin-left:-4vw;margin-right:-4vw;padding:4px 4vw 10px;scroll-padding:0 4vw}
+  .vs::-webkit-scrollbar,.loop::-webkit-scrollbar,.modes::-webkit-scrollbar,.principles::-webkit-scrollbar,.orbs::-webkit-scrollbar,.next::-webkit-scrollbar{display:none}
+  .vs>*,.loop>*,.modes>*,.principles>*,.orbs>*,.next>*{scroll-snap-align:start;flex-shrink:0}
+  .vs>.rv,.loop>.rv,.modes>.rv,.principles>.rv,.orbs>.rv,.next>.rv,.vs .rv{opacity:1;transform:none}
+  .vs .arrow{display:none}
+  .vs .col{flex-basis:84vw}
+  .loop .step{flex-basis:min(62vw,260px)}
+  .modes .mcard{flex-basis:86vw}
+  .principles>div{flex-basis:70vw;display:block;padding:26px 22px}
+  .principles .ic{margin:0 0 18px}
+  .principles h3{white-space:normal}
+  .orbs .orb{flex-basis:42vw}
+  .next{border-top:none}
+  .next div,.next div:nth-child(even),.next div:first-child,.next div:last-child{flex-basis:78vw;padding:22px 20px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.025)}
+}
 </style>
 </head>
 <body>
