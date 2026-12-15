@@ -6,10 +6,10 @@
   root.classList.add('js');
 
   // ---- Internal pages: back button in place of the top nav
-  if (document.querySelector('.nav .mark[href="index.html"]')) {
+  if (document.querySelector('.nav .mark[href="/"]')) {
     const about = /^About/.test(document.title);
     const b = document.createElement('a'); b.className = 'backbtn';
-    b.href = about ? 'index.html' : 'index.html#work';
+    b.href = about ? '/' : '/#work';
     b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>' + (about ? 'Home' : 'All work') + '</span>';
     document.body.prepend(b);
     // Switch to a light-on-dark look over dark sections

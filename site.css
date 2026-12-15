@@ -56,7 +56,7 @@ html.leaving main,html.leaving footer{opacity:0;transform:translateY(-10px);tran
 ::selection{background:#d6e6ea;color:#111}
 
 /* Internal pages: no top nav, just a back button */
-.nav-wrap:has(.mark[href="index.html"]){display:none}
+.nav-wrap:has(.mark[href="/"]){display:none}
 .backbtn{position:fixed;top:14px;left:max(12px,calc(var(--gx) - 24px));z-index:20;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px 0 12px;border-radius:999px;background:rgb(255 255 255 / .45);border:1px solid rgb(0 0 0 / .06);-webkit-backdrop-filter:saturate(1.4) blur(18px);backdrop-filter:saturate(1.4) blur(18px);font:500 14px/1 Inter,sans-serif;color:#3a3a37;transition:background .3s,border-color .3s,color .3s}
 .backbtn:hover{background:rgb(255 255 255 / .75);color:#111}
 .backbtn.ondark{background:rgb(255 255 255 / .08);border-color:rgb(255 255 255 / .12);color:rgb(244 244 242 / .85)}
