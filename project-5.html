@@ -67,11 +67,12 @@ p.body{color:var(--muted);max-width:58ch}
 .meta span{font-size:15px;color:var(--ink)}
 .stage{position:relative;height:640px;margin-top:80px;display:flex;justify-content:center;align-items:center}
 .stage::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(120,80,255,.42),rgba(60,30,180,.12) 50%,transparent 70%);filter:blur(20px)}
-.stage .phone{position:absolute;width:270px;--x:0px;--r:0deg;--y:0px;transform:translateX(var(--x)) rotate(var(--r)) translateY(var(--y));animation:heroIn 1.3s cubic-bezier(.16,.84,.24,1) both;will-change:transform,opacity}
-@keyframes heroIn{from{opacity:0;transform:translateX(0) rotate(0deg) translateY(calc(var(--y) + 70px)) scale(.94)}}
-.stage .p1{--x:-300px;--r:-7deg;--y:30px;opacity:.85;animation-delay:.18s}
+.stage .phone{position:absolute;width:270px;--x:0px;--r:0deg;--y:0px;--s:1;transform:translateX(var(--x)) translateY(var(--y)) rotate(var(--r)) scale(var(--s));animation:heroIn 1.3s cubic-bezier(.16,.84,.24,1) both;will-change:transform,opacity}
+@keyframes heroIn{from{opacity:0;transform:translateX(0) translateY(calc(var(--y) + 70px)) rotate(0deg) scale(.94)}}
+.stage .p1{--x:-92%;--r:0deg;--y:64px;--s:.84;filter:brightness(.55) saturate(.9);animation-delay:.18s}
+.stage{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 98%);mask-image:linear-gradient(180deg,#000 62%,transparent 98%)}
 .stage .p2{width:300px;z-index:2}
-.stage .p3{--x:300px;--r:7deg;--y:30px;opacity:.85;animation-delay:.18s}
+.stage .p3{--x:92%;--r:0deg;--y:64px;--s:.84;filter:brightness(.55) saturate(.9);animation-delay:.18s}
 
 /* phone */
 .phone{border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 0 6px rgba(255,255,255,.025),0 0 60px -10px rgba(110,70,245,.25);background:#000}
@@ -280,8 +281,6 @@ footer .wrap{display:flex;justify-content:space-between}
   .stage{height:480px}
   .stage .phone{width:190px}
   .stage .p2{width:220px}
-  .stage .p1{--x:-170px}
-  .stage .p3{--x:170px}
   .stage::before{width:380px;height:380px}
   .principles{grid-template-columns:repeat(2,1fr)}
   .loop{grid-template-columns:1fr;max-width:300px;gap:56px}
@@ -317,6 +316,52 @@ footer .wrap{display:flex;justify-content:space-between}
   .stage .p2{width:clamp(210px,var(--ph),300px)}
 }
 @media (max-width:900px){.loop{grid-template-columns:1fr;max-width:min(300px,max(220px,var(--ph)))}.mpair{grid-template-columns:1fr 1fr}}
+/* phones and tablets: screen rails swipe sideways, one card at a time */
+@media (max-width:900px){
+  .rail{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail figure{scroll-snap-align:center;scroll-snap-stop:always}
+  .rail figure.rv{opacity:1;transform:none}
+  .ctrl span{font-size:0}
+  .ctrl span::after{content:"Swipe";font-size:13px}
+}
+/* phones: tighter rhythm, grids instead of long stacks */
+@media (max-width:600px){
+  section{padding:64px 0}
+  .hero{padding:96px 0 48px}
+  .hero .tag{margin-bottom:22px;font-size:12px}
+  .lede{margin-top:18px}
+  .stage{height:500px;margin-top:40px}
+  .stage .phone{width:170px}
+  .stage .p2{width:210px}
+  .stage .p1{--x:-58%;--y:36px}
+  .stage .p3{--x:58%;--y:36px}
+  .stage::before{width:320px;height:320px}
+  .vs{margin-top:44px;gap:20px}
+  .vs .col{padding:20px 18px;border-radius:22px}
+  .feed{max-height:340px}
+  .bigq{margin-top:72px}
+  .loop{grid-template-columns:1fr 1fr;max-width:none;gap:36px 16px;margin-top:44px}
+  .loop .step .phone{margin-bottom:14px}
+  .loop .step h3{font-size:18px}
+  .loop .step p{font-size:14px}
+  .modes{margin-top:44px;gap:18px}
+  .mhead b{font-size:22px}
+  .mpair figcaption b{font-size:15.5px}
+  .mpair figcaption p{font-size:13.5px}
+  .principles{grid-template-columns:1fr;gap:12px;margin-top:44px}
+  .principles>div{display:grid;grid-template-columns:48px 1fr;column-gap:16px;padding:22px 20px;border-radius:20px}
+  .principles .ic{width:48px;height:48px;border-radius:12px;margin:0;grid-row:span 2}
+  .principles .ic svg{width:22px;height:22px}
+  .principles h3{font-size:18px;margin-bottom:4px;white-space:normal}
+  .orbs{grid-template-columns:1fr 1fr;gap:12px;margin-top:44px}
+  .flowhead .num{font-size:72px}
+  .rail{gap:16px;padding-top:40px}
+  .rail figure{flex:0 0 min(62vw,260px)}
+  .next{margin-top:40px}
+  .end{padding:96px 0 88px}
+  footer .wrap{flex-wrap:wrap;gap:8px 16px}
+}
 </style>
 </head>
 <body>
@@ -336,8 +381,8 @@ footer .wrap{display:flex;justify-content:space-between}
       <div><small>Scope</small><span>UX, interaction, visual direction</span></div>
     </div>
     <div class="stage">
-      <div class="phone p1"><div class="scr"><img src="img/joi/o-hey.webp" alt="JOI greeting the user by name"></div></div>
-      <div class="phone p2"><div class="scr"><img src="img/joi/c-speak.webp" alt="JOI speaking with live captions"></div></div>
+      <div class="phone p1"><div class="scr"><img src="img/joi/c-speak.webp" alt="JOI speaking with live captions"></div></div>
+      <div class="phone p2"><div class="scr"><img src="img/joi/o-hey.webp" alt="JOI greeting the user by name"></div></div>
       <div class="phone p3"><div class="scr"><img src="img/joi/t-images.webp" alt="Chat answer with images inline"></div></div>
     </div>
   </div>
