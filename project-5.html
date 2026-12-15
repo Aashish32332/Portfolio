@@ -364,7 +364,7 @@ footer .wrap{display:flex;justify-content:space-between}
 }
 /* phones and tablets: card and mock groups swipe sideways instead of stacking */
 @media (max-width:900px){
-  .vs,.loop,.modes,.principles,.orbs,.next{display:flex;grid-template-columns:none;align-items:stretch;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:none;margin-left:-4vw;margin-right:-4vw;padding:4px 4vw 10px;scroll-padding:0 4vw}
+  .vs,.loop,.modes,.principles,.orbs,.next{display:flex;grid-template-columns:none;justify-content:flex-start;align-items:stretch;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:none;margin-left:-4vw;margin-right:-4vw;padding:4px 4vw 10px;scroll-padding:0 4vw}
   .vs::-webkit-scrollbar,.loop::-webkit-scrollbar,.modes::-webkit-scrollbar,.principles::-webkit-scrollbar,.orbs::-webkit-scrollbar,.next::-webkit-scrollbar{display:none}
   .vs>*,.loop>*,.modes>*,.principles>*,.orbs>*,.next>*{scroll-snap-align:start;flex-shrink:0}
   .vs>.rv,.loop>.rv,.modes>.rv,.principles>.rv,.orbs>.rv,.next>.rv,.vs .rv{opacity:1;transform:none}
