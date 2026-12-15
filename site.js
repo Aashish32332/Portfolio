@@ -5,6 +5,12 @@
   const root = document.documentElement;
   root.classList.add('js');
 
+  // ---- Clean address bar: /index.html -> /, /joi.html -> /joi (live site only)
+  if (/aashishreddy\.in$/.test(location.hostname)) {
+    const clean = location.pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+    if (clean !== location.pathname) history.replaceState(null, '', clean + location.search + location.hash);
+  }
+
   // ---- Internal pages: back button in place of the top nav
   if (document.querySelector('.nav .mark[href="/"]')) {
     const about = /^About/.test(document.title);
